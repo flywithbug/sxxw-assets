@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#101d2e">
+  <title>足迹年鉴 · TimeTrails</title>
+  <link rel="stylesheet" href="./yearbook.css">
+  <script defer src="./yearbook.js"></script>
+</head>
+<body>
+  <main>
+    <section aria-labelledby="title">
+      <header>TimeTrails <span>足迹年鉴</span></header>
+      <div class="controls" hidden>
+        <label>地区 <select id="region"></select></label>
+        <label>年份 <select id="year"></select></label>
+      </div>
+      <article aria-live="polite">
+        <small id="place"></small>
+        <h1 id="title">那一年，你在哪里？</h1>
+        <p id="caption"></p>
+      </article>
+      <div class="options" hidden>
+        <label><input id="message" type="checkbox" checked>显示主题寄语</label>
+        <button id="alternate" type="button" hidden>切换主题</button>
+      </div>
+      <footer><a href="./timetrails/yearbook/manifest.json" download>下载封面目录 · JSON ↓</a></footer>
+    </section>
+    <figure hidden>
+      <img alt="" width="780" height="1688">
+      <figcaption><b id="stamp"></b><span id="slogan"></span></figcaption>
+      <p id="error" hidden>封面暂时无法加载</p>
+    </figure>
+  </main>
+</body>
+</html>
