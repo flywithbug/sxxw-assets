@@ -27,15 +27,8 @@ jobs:
           node-version: 24
           package-manager-cache: false
 
-      - name: Verify catalogs and their files
-        shell: bash
-        run: |
-          node scripts/yearbook.mjs --check
-          node scripts/boundaries.mjs --check
-          node scripts/resources.mjs --check
-          python3 scripts/city-guide.py --check
-          python3 scripts/city-districts.py --check
-          node scripts/map-data.mjs --check
+      - name: Verify Pages output, catalogs and downloads
+        run: python3 scripts/check-assets.py
 
       - name: Test city directory and map previews
         shell: bash
@@ -46,11 +39,15 @@ jobs:
           node scripts/test-city-map.mjs
           node scripts/test-country-outlines.mjs
 
-      - name: Protect existing download paths
+      - name: Protect existing downloads and map revisions
         shell: bash
         env:
           BASE_REF: ${{ github.event.pull_request.base.sha || github.event.before || 'origin/main' }}
         run: |
+          # A manual run on main would otherwise compare the branch with itself.
+          if [[ "$GITHUB_EVENT_NAME" == workflow_dispatch && "$GITHUB_REF" == refs/heads/main ]]; then
+            BASE_REF=HEAD^
+          fi
           if [[ "$BASE_REF" =~ ^0+$ ]]; then
             echo 'No previous commit to compare.'
             exit 0

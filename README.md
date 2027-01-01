@@ -36,9 +36,17 @@ python3 -m http.server 4173 --directory public
 
 ## 发布目录
 
-GitHub Actions 会在提交推送到 `main` 或向 `main` 提交拉取请求时校验下载资源和城市边界关联索引，检查已有下载文件是否被修改或删除。也可在 Actions 页面手动运行。工作流只校验仓库内容，Cloudflare Pages 负责上线发布。[工作流文件](.github/workflows/check-assets.yml)
+本地与 [GitHub Actions](.github/workflows/check-assets.yml) 使用同一条命令检查发布目录。需要 Node.js 20 或更新版本和带 SQLite 的 Python 3.9 或更新版本，无需安装第三方依赖。
 
-Cloudflare Pages 的输出目录为 `public`，使用 Git 集成时可将构建命令设为 `node scripts/yearbook.mjs --check && node scripts/boundaries.mjs --check && node scripts/resources.mjs --check && node scripts/map-data.mjs --check`。本仓库已保存发布结果，不需要安装依赖。备用静态站同样发布 `public/` 的内容。页面内均使用相对路径，支持站点部署在子路径下。
+```sh
+python3 scripts/check-assets.py
+```
+
+脚本只读检查首页、404 页、`_headers`、HTML 中的站内引用和 [Cloudflare Pages 的单文件 25 MiB 限制](https://developers.cloudflare.com/pages/platform/limits/)，再逐项校验年鉴、边界库、图集与插图、城市图鉴、城市分区和 App 地图清单。任何一项失败都会以非零状态退出。
+
+推送到 `main`、向 `main` 发起拉取请求或在 Actions 页面手动运行时，工作流还会执行城市和地图测试，检查历史下载文件是否被修改或删除，并要求 App 地图清单变更时递增 `revision`。在 `main` 手动运行时与上一个提交比较。
+
+Cloudflare Pages 通过 Git 集成独立发布 `main`，不会等待 Actions 结果。Build command 使用 `python3 scripts/check-assets.py`，输出目录为 `public`，校验失败时停止发布。备用静态站同样发布 `public/` 的内容。页面内均使用相对路径，支持站点部署在子路径下。
 
 - `index.html` 读取发布清单生成资源库预览。更新清单后，新资源会自动出现在页面上。
 - `timetrails/yearbook/manifest.json` 的 `items` 按 `code`、`year` 和 `altTheme` 联合定位。每个 `image` 都与清单位于同一目录。大小单位为字节。完整 SHA-256 使用小写十六进制。
