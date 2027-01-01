@@ -1,5 +1,7 @@
 # SXXW 资源库
 
+维护入口见[更新与验收规范](SKILLS_SPEC.md)和[仓库 Skill](.agents/skills/sxxw-assets/SKILL.md)。下文记录资源来源、生成命令与清单格式。
+
 目前收录以下 TimeTrails 资源。
 
 - 足迹年鉴覆盖 2020–2026 年的 10 个地区，共 70 张主封面和 3 张探月主题封面。每张都是 780 × 1688 的无字 JPEG，合计约 10.9 MiB。页面和 App 可各自排版标题与寄语。
@@ -122,7 +124,7 @@ node scripts/test-country-outlines.mjs
 
 ## App 地图与图鉴更新
 
-首次生成使用 `--revision 1`。后续发布从现有清单读取 `revision` 并递增，即使只改一个名称文件也要提升整套版本。先按上文用同一批 TimeTrails 随包文件更新边界库、图集、城市索引和预览包。以下命令生成下一版并只读复核。
+首次生成使用 `--revision 1`。后续发布从现有清单读取 `revision` 并递增，即使只改一个名称文件也要提升整套版本。上游内容发生变化时，先用同一批 TimeTrails 随包文件更新受影响的边界库、图集、城市索引和预览包。以下命令生成下一版并只读复核。
 
 ```sh
 next=$(node -p "require('./public/timetrails/map-data/manifest.json').revision + 1")
@@ -131,6 +133,8 @@ node scripts/map-data.mjs --check
 ```
 
 如需指定功能的最低资源版本，在上面的生成命令末尾追加 `--require 功能=版本号`。例如 `--require lightMap="$next" --require atlas="$next"` 会要求点亮地图和城市图鉴使用本次发布的资源。支持 `lightMap`（点亮地图）、`globe`（足迹星球）、`puzzle`（城市拼图）和 `atlas`（城市图鉴），每个功能最多指定一次，版本号为 1 至本次 `revision` 的整数。未指定的功能继承上版 `requiredRevisions` 中的设置，未设置时最低为 1。原清单没有这个字段且未传 `--require` 时仍省略该字段。只调整最低版本也要递增 `revision`，降低要求时可显式指定较小的版本号。
+
+仅调整最低版本时无需重新生成上游资源，仍需提供同批 `SupportFiles`。生成器会重新压缩补充文件，核对清单差异应只有 `revision` 和指定的 `requiredRevisions` 项。如果 `files` 发生变化，先排查源文件批次与压缩环境。
 
 生成器会核对三库和图集的原始字节，并将 `CityPuzzleDistricts.sqlite`、`CityVisitNames.json`、`GeographicNames.json`、`OSMCityNames.tsv`、`OSMLocalNames.tsv` 和 `WorldCities.sqlite` 分别压缩。归档文件名使用压缩后 SHA-256 的前 24 位。相同版本只允许重复生成相同清单。保留所有历史下载地址，回退数据时也应生成更高版本。若同步更新 App 随包资源，将与这些文件一致的清单复制为 `SupportFiles/MapResourceCatalog.json`。
 

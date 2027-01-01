@@ -1,0 +1,4 @@
+interface:
+  display_name: "SXXW 资源库维护"
+  short_description: "维护年鉴、边界和地图资源，校验旧下载地址与 Cloudflare Pages 部署"
+  default_prompt: "使用 $sxxw-assets 核对本次资源更新的版本、历史下载地址和发布条件，先做本地校验。"
