@@ -52,7 +52,7 @@ def check_public():
 if __name__ == "__main__":
     check_public()
     for script in ("yearbook.mjs", "boundaries.mjs", "resources.mjs",
-                   "city-guide.py", "city-districts.py", "map-data.mjs", "app-packs.py"):
+                   "city-guide.py", "city-districts.py", "map-data.mjs", "app-packs.py", "visit-index.py"):
         runtime = sys.executable if script.endswith(".py") else "node"
         print(f"Checking {script}", flush=True)
         subprocess.run([runtime, f"scripts/{script}", "--check"], cwd=ROOT, check=True)

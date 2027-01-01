@@ -1,0 +1,284 @@
+{
+  "schemaVersion": 1,
+  "revision": 3,
+  "boundaryApplicationId": 1437927349,
+  "files": [
+    {
+      "name": "CityBoundaries.sqlite",
+      "bytes": 102690816,
+      "sha256": "e41958b3a7bc4a0422e100c3e04fa97d78229303355fa730baa2724b4a72cc1d",
+      "encoding": "gzip",
+      "parts": [
+        {
+          "path": "boundaries/archives/d747db9d862128545dc82c5b/CityBoundaries.sqlite.gz.part-01",
+          "bytes": 25165824,
+          "sha256": "34640d89c59f60fb89b5fbfc6b434aae21d66182eec903339891daa04bba1b9b"
+        },
+        {
+          "path": "boundaries/archives/d747db9d862128545dc82c5b/CityBoundaries.sqlite.gz.part-02",
+          "bytes": 25165824,
+          "sha256": "2fa66038dbcbf600f05f93cf6a3bdfb3585e1544e298ee97c12e7d07874d4b73"
+        },
+        {
+          "path": "boundaries/archives/d747db9d862128545dc82c5b/CityBoundaries.sqlite.gz.part-03",
+          "bytes": 16062514,
+          "sha256": "b0bf67b68c21cd8888b7eba436d01403cc35e07f930933f6ce19e3ce6b04624a"
+        }
+      ],
+      "visitIndex": {
+        "baseBytes": 96763904,
+        "baseSha256": "eadddd56ba5471346d39c3d676176a2aa26b747730a970ed1b2fc2c69189b0f1",
+        "rows": 68794,
+        "part": {
+          "path": "map-data/archives/CityBoundaries-b296276231908b94e4475bd9.visits.gz",
+          "bytes": 2234263,
+          "sha256": "b296276231908b94e4475bd9110cdcecc17782287a94774c630ecc0129f56fd4"
+        }
+      }
+    },
+    {
+      "name": "CityBoundaries-US.sqlite",
+      "bytes": 30011392,
+      "sha256": "93c698e997f41d53fcef7b7b912db5b80b429dead6134b95eb3ef160dc58115a",
+      "encoding": "gzip",
+      "parts": [
+        {
+          "path": "boundaries/archives/d747db9d862128545dc82c5b/CityBoundaries-US.sqlite.gz.part-01",
+          "bytes": 19288942,
+          "sha256": "0dc16d2ff3648498b0005e1f128505457c0d9eb130e37a0e840968dcc8081a39"
+        }
+      ]
+    },
+    {
+      "name": "CityBoundaries-World.sqlite",
+      "bytes": 45690880,
+      "sha256": "9fe418da8f87215de77116ea7f28d0a187639934619bd9f2b24ce31f33eca0b1",
+      "encoding": "gzip",
+      "parts": [
+        {
+          "path": "boundaries/archives/d747db9d862128545dc82c5b/CityBoundaries-World.sqlite.gz.part-01",
+          "bytes": 25165824,
+          "sha256": "ee185612a1b479f18a0670405841e57ffd4c3aee7b05ae05cd9ad425de9cf588"
+        },
+        {
+          "path": "boundaries/archives/d747db9d862128545dc82c5b/CityBoundaries-World.sqlite.gz.part-02",
+          "bytes": 5368278,
+          "sha256": "4a6f057982632ecfb8e1ad35fce09a1dfdfddb06e833e082fb65caf9f8dffff4"
+        }
+      ]
+    },
+    {
+      "name": "GlobeAtlas.json",
+      "bytes": 29649201,
+      "sha256": "8f2507bc18774972108f2232110664f3d464612e1b94dee2d9c355606ddf1c92",
+      "encoding": "gzip",
+      "parts": [
+        {
+          "path": "resources/archives/GlobeAtlas-909c05b6abbcdba5d6ffa6cc.json.gz",
+          "bytes": 7190558,
+          "sha256": "909c05b6abbcdba5d6ffa6cca3d1f9bb3f2fbd295d06b033cfc4f0723e4d6fce"
+        }
+      ]
+    },
+    {
+      "name": "GlobeSeasonTiles.plist",
+      "bytes": 5107626,
+      "sha256": "eb716a334dc662bfdb4d46a2d8844b38b745bc3b6ed58736a924d41083d17808",
+      "encoding": "raw",
+      "parts": [
+        {
+          "path": "resources/data/GlobeSeasonTiles-eb716a334dc662bfdb4d46a2.plist",
+          "bytes": 5107626,
+          "sha256": "eb716a334dc662bfdb4d46a2d8844b38b745bc3b6ed58736a924d41083d17808"
+        }
+      ]
+    },
+    {
+      "name": "GlobeLandmarks.plist",
+      "bytes": 3842491,
+      "sha256": "0169d122c7ff80ea241314b45bbf1df05bfc64f6f18b4ecba28b4bdcdf016cdd",
+      "encoding": "raw",
+      "parts": [
+        {
+          "path": "resources/data/GlobeLandmarks-0169d122c7ff80ea241314b4.plist",
+          "bytes": 3842491,
+          "sha256": "0169d122c7ff80ea241314b45bbf1df05bfc64f6f18b4ecba28b4bdcdf016cdd"
+        }
+      ],
+      "packed": {
+        "path": "resources/data/GlobeLandmarks-a2bef2a4147fe1b663e16245.bin",
+        "bytes": 709368,
+        "sha256": "a2bef2a4147fe1b663e16245996c8d43108a78a880e0819eb541e2f8b0bc49af"
+      }
+    },
+    {
+      "name": "CityLightBasemap.bin",
+      "bytes": 2695242,
+      "sha256": "85cd6eff5f4bbf4b052590494a481be576ba703ab445a45cba9d0a57c1a3014c",
+      "encoding": "raw",
+      "parts": [
+        {
+          "path": "resources/data/CityLightBasemap-85cd6eff5f4bbf4b05259049.bin",
+          "bytes": 2695242,
+          "sha256": "85cd6eff5f4bbf4b052590494a481be576ba703ab445a45cba9d0a57c1a3014c"
+        }
+      ]
+    },
+    {
+      "name": "GlobeSeasons.plist",
+      "bytes": 2121073,
+      "sha256": "f476c1f9024b19cda59b920dffb74dfe29f3839cce4fbd65b9bc87281a354aea",
+      "encoding": "raw",
+      "parts": [
+        {
+          "path": "resources/data/GlobeSeasons-f476c1f9024b19cda59b920d.plist",
+          "bytes": 2121073,
+          "sha256": "f476c1f9024b19cda59b920dffb74dfe29f3839cce4fbd65b9bc87281a354aea"
+        }
+      ]
+    },
+    {
+      "name": "CityLightCountries.bin",
+      "bytes": 1238388,
+      "sha256": "781e6f004864acf2b8b0f6a1fe0607fadff874f3f56252f0747e48743c84c6e5",
+      "encoding": "raw",
+      "parts": [
+        {
+          "path": "resources/data/CityLightCountries-781e6f004864acf2b8b0f6a1.bin",
+          "bytes": 1238388,
+          "sha256": "781e6f004864acf2b8b0f6a1fe0607fadff874f3f56252f0747e48743c84c6e5"
+        }
+      ]
+    },
+    {
+      "name": "GlobeRelief.bin",
+      "bytes": 1209672,
+      "sha256": "679c75a5e3733977d99ddb9ed7047c3905eb55c8f6c3d8f56c972694ebad1115",
+      "encoding": "raw",
+      "parts": [
+        {
+          "path": "resources/data/GlobeRelief-679c75a5e3733977d99ddb9e.bin",
+          "bytes": 1209672,
+          "sha256": "679c75a5e3733977d99ddb9ed7047c3905eb55c8f6c3d8f56c972694ebad1115"
+        }
+      ]
+    },
+    {
+      "name": "GlobeOcean.bin",
+      "bytes": 944461,
+      "sha256": "fc497a013a1fc3d3247c021dabc35924672d65ab322856e2f5fa188f6e3f8f5f",
+      "encoding": "raw",
+      "parts": [
+        {
+          "path": "resources/data/GlobeOcean-fc497a013a1fc3d3247c021d.bin",
+          "bytes": 944461,
+          "sha256": "fc497a013a1fc3d3247c021dabc35924672d65ab322856e2f5fa188f6e3f8f5f"
+        }
+      ]
+    },
+    {
+      "name": "GlobeTerrain.bin",
+      "bytes": 471280,
+      "sha256": "01e589573e744019b2673196ddc377900bb417425bed64484a587687c173ec0e",
+      "encoding": "raw",
+      "parts": [
+        {
+          "path": "resources/data/GlobeTerrain-01e589573e744019b2673196.bin",
+          "bytes": 471280,
+          "sha256": "01e589573e744019b2673196ddc377900bb417425bed64484a587687c173ec0e"
+        }
+      ]
+    },
+    {
+      "name": "GlobeCoasts.bin",
+      "bytes": 311320,
+      "sha256": "ef9a76309fdcbcc2a0bf81be9a7866919eb4fb652cbdbf9d61b91169e49fb295",
+      "encoding": "raw",
+      "parts": [
+        {
+          "path": "resources/data/GlobeCoasts-ef9a76309fdcbcc2a0bf81be.bin",
+          "bytes": 311320,
+          "sha256": "ef9a76309fdcbcc2a0bf81be9a7866919eb4fb652cbdbf9d61b91169e49fb295"
+        }
+      ]
+    },
+    {
+      "name": "CityPuzzleDistricts.sqlite",
+      "bytes": 3354624,
+      "sha256": "198a6371de7107b62774ed1ae498f4d20286be0aeee8c8a681dd8be4ae460ab0",
+      "encoding": "gzip",
+      "parts": [
+        {
+          "path": "map-data/archives/CityPuzzleDistricts-58759fee898d70bbdc8dc4b7.sqlite.gz",
+          "bytes": 2343940,
+          "sha256": "58759fee898d70bbdc8dc4b7686cda67cb0cd9d20183ed5e8e243b6a2212f652"
+        }
+      ]
+    },
+    {
+      "name": "CityVisitNames.json",
+      "bytes": 620617,
+      "sha256": "95501e8decfb465e2ffa65670e2f57e712e1c144fb9ff495d627978f80261886",
+      "encoding": "gzip",
+      "parts": [
+        {
+          "path": "map-data/archives/CityVisitNames-ecd8f04cdeeb6fe7fe88e2a3.json.gz",
+          "bytes": 107907,
+          "sha256": "ecd8f04cdeeb6fe7fe88e2a36af0c5869ff4075e831f53d9e16f2a26b0723c89"
+        }
+      ]
+    },
+    {
+      "name": "GeographicNames.json",
+      "bytes": 2398560,
+      "sha256": "4b562dfca4214ffb3f057e79605d9b58fc8376a1b0a4f7ea9beddfb348159fa5",
+      "encoding": "gzip",
+      "parts": [
+        {
+          "path": "map-data/archives/GeographicNames-36402d06bf51e6b5afa25331.json.gz",
+          "bytes": 793318,
+          "sha256": "36402d06bf51e6b5afa25331e63740687288d251e094c95f8ffe59f855cab239"
+        }
+      ]
+    },
+    {
+      "name": "OSMCityNames.tsv",
+      "bytes": 127487,
+      "sha256": "a62e043ce919a1a48f3be0f0bdae20eba244cdd6794cab6bc4cbbd9cb78f74cd",
+      "encoding": "gzip",
+      "parts": [
+        {
+          "path": "map-data/archives/OSMCityNames-cd08912bbba0f46fb01612e7.tsv.gz",
+          "bytes": 60189,
+          "sha256": "cd08912bbba0f46fb01612e7202e1d2489ce7c30c4e40c8a8af846d04d3b281f"
+        }
+      ]
+    },
+    {
+      "name": "OSMLocalNames.tsv",
+      "bytes": 363985,
+      "sha256": "b5c26293a10cdf397e7700b4cd954744c653659a92d760b9ca97369e087f1748",
+      "encoding": "gzip",
+      "parts": [
+        {
+          "path": "map-data/archives/OSMLocalNames-4eaf8ae9a71174b123632802.tsv.gz",
+          "bytes": 144184,
+          "sha256": "4eaf8ae9a71174b123632802349bda8c842ff6ef2cb11dbeced7ce39616b401a"
+        }
+      ]
+    },
+    {
+      "name": "WorldCities.sqlite",
+      "bytes": 14086144,
+      "sha256": "df4e776dff5c3ae33b96abdeeb956f631cbd44890bdb58c0a46cd1edd14cc96c",
+      "encoding": "gzip",
+      "parts": [
+        {
+          "path": "map-data/archives/WorldCities-9f44d2ff2b417479992effac.sqlite.gz",
+          "bytes": 6840236,
+          "sha256": "9f44d2ff2b417479992effacfdcfea41e59bfc426e2071108d758ab94ba3f2b4"
+        }
+      ]
+    }
+  ]
+}

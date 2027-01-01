@@ -34,7 +34,7 @@ python3 -m http.server 4173 --directory public
 
 按用途浏览封面与分享插图、锁屏壁纸，可打开或下载每张原图。[本地年报插图](http://localhost:4173/resources.html)
 
-这些预览和下载功能在浏览器中运行。TimeTrails App 使用独立的地图与图鉴更新清单，保留随包数据供离线使用。
+这些预览和下载功能在浏览器中运行。TimeTrails App 通过独立的更新清单按需安装地图和图鉴。到访统计使用行政边界库中的城市资料，已安装的数据可离线使用。
 
 ## 发布目录
 
@@ -55,7 +55,7 @@ Cloudflare Pages 通过 Git 集成独立发布 `main`，不会等待 Actions 结
 - `TT-地区-年份[-moon]-散列前12位.jpg` 采用不可变网址。新图发布后，旧图继续供仍使用旧清单的客户端读取。
 - `timetrails/boundaries/manifest.json` 是边界库清单。`timetrails/boundaries/archives/<发布编号>/` 保存各版的分片。`timetrails/boundaries/parts/` 继续提供历史地址，返回原有分片字节。
 - `timetrails/resources/manifest.json` 是图集与纹理及年报插图的清单。`timetrails/resources/` 下的 `archives/`、`data/` 和 `images/` 分别保存压缩图集、地球数据和年报插图，文件名含内容散列。历史 `timetrails/resources/files/` 地址仍返回原有文件字节。
-- `timetrails/map-data/manifest.json` 是 App 使用的整套版本清单。所有 `parts[].path` 都以 `timetrails/` 为基准，复用已有边界分片和图集原件。新增的 6 份 gzip 文件保存在 `timetrails/map-data/archives/`。
+- `timetrails/map-data/` 保留三代 App 清单。基础版 `manifest.json`、提供分块地标的 `manifest-v2.json`、在边界主库增加到访城市表的 `manifest-v3.json` 均以 `timetrails/` 为下载路径基准。各版本复用已有分片，补充文件存放在 `map-data/archives/`。
 - `timetrails/city-guide/manifest.json` 将城市目录和三份 SQLite 的版本与边界关联索引绑定。`index`、`subdivisions`、`coverage` 分别记录行政面与点亮归属、分级筛选关系、补充关联与待核实原因。地标图沿用同一目录 ID 的矢量路径。
 - `previews` 指向城市轮廓索引，按目录 ID 查找 `data/outlines-*.bin`。每包约 512 KiB，同一城市和下辖区县的原始边界面保存在一起。`timetrails/city-guide/districts.json` 索引补充分区包 `data/districts-*.bin`，与城市目录使用同一份图鉴校验值。两类包的相对路径均以 `timetrails/city-guide/` 为基准。
 - `_headers` 指定 Pages 上图片、分片和素材文件缓存一年，清单缓存五分钟。根目录有独立 `404.html`，丢失文件不会返回首屏 HTML。
@@ -110,13 +110,14 @@ python3 scripts/city-guide.py --source ../TimeTrails/TimeTrails/TimeTrails/Suppo
 python3 scripts/city-districts.py --source ../TimeTrails/TimeTrails/TimeTrails/SupportFiles
 ```
 
-本地和 GitHub Actions 均可直接校验发布目录并运行地图测试。
+本地校验发布目录并运行地图测试。
 
 ```sh
 python3 scripts/city-guide.py --check
 python3 scripts/city-districts.py --check
 python3 -B scripts/test_city_guide.py
 python3 -B scripts/test_city_districts.py
+python3 -B scripts/test_visit_index.py
 node scripts/test-city-catalog.mjs
 node scripts/test-city-map.mjs
 node scripts/test-country-outlines.mjs
@@ -124,11 +125,15 @@ node scripts/test-country-outlines.mjs
 
 ## App 地图与图鉴更新
 
-首次生成使用 `--revision 1`。后续发布从现有清单读取 `revision` 并递增，即使只改一个名称文件也要提升整套版本。上游内容发生变化时，先用同一批 TimeTrails 随包文件更新受影响的边界库、图集、城市索引和预览包。以下命令生成下一版并只读复核。
+只增加或更新到访表时直接执行[到访城市增量](#到访城市增量)，保留已发布的前两代清单及其下载文件。若同时更换基础数据，按下列顺序生成各版清单，依次提升版本号。
+
+### 旧版基础清单
+
+生成前两代清单时使用未加入 `visit_cities` 的原始边界主库。将 `legacy` 指向该批次的完整源文件目录，避免把升级后的主库当作旧版基础数据。首次生成使用 `--revision 1`。后续发布从现有清单读取 `revision` 并递增，即使只改一个名称文件也要提升整套版本。上游内容发生变化时，先用同一批 TimeTrails 随包文件更新受影响的边界库、图集、城市索引和预览包。以下命令生成下一版并只读复核。
 
 ```sh
 next=$(node -p "require('./public/timetrails/map-data/manifest.json').revision + 1")
-node scripts/map-data.mjs --source ../TimeTrails/TimeTrails/TimeTrails/SupportFiles --revision "$next"
+node scripts/map-data.mjs --source "$legacy" --revision "$next"
 node scripts/map-data.mjs --check
 ```
 
@@ -136,11 +141,11 @@ node scripts/map-data.mjs --check
 
 仅调整最低版本时无需重新生成上游资源，仍需提供同批 `SupportFiles`。生成器会重新压缩补充文件，核对清单差异应只有 `revision` 和指定的 `requiredRevisions` 项。如果 `files` 发生变化，先排查源文件批次与压缩环境。
 
-生成器会核对三库和图集的原始字节，并将 `CityPuzzleDistricts.sqlite`、`CityVisitNames.json`、`GeographicNames.json`、`OSMCityNames.tsv`、`OSMLocalNames.tsv` 和 `WorldCities.sqlite` 分别压缩。归档文件名使用压缩后 SHA-256 的前 24 位。相同版本只允许重复生成相同清单。保留所有历史下载地址，回退数据时也应生成更高版本。若同步更新 App 随包资源，将与这些文件一致的清单复制为 `SupportFiles/MapResourceCatalog.json`。
+生成器会核对三库和图集的原始字节，并将 `CityPuzzleDistricts.sqlite`、`CityVisitNames.json`、`GeographicNames.json`、`OSMCityNames.tsv`、`OSMLocalNames.tsv` 和 `WorldCities.sqlite` 分别压缩。归档文件名使用压缩后 SHA-256 的前 24 位。相同版本只允许重复生成相同清单。保留所有历史下载地址，回退数据时也应生成更高版本。
 
 ### 分块地标与年鉴图片
 
-旧版继续使用 `map-data/manifest.json` 和原始 plist。新版使用 `map-data/manifest-v2.json`，在相同的 19 个逻辑文件中只为 `GlobeLandmarks.plist` 增加 `packed`。两个清单分别递增版本，新版版本号高于旧版。新装按 `packed.path` 从 `timetrails/` 下载并核对实际字节和 SHA-256，旧用户可继续使用已校验的 plist。工具逐项验证两种格式的 ID 和原始图形完全相同。
+旧版继续使用 `map-data/manifest.json` 和原始 plist。第二代使用 `map-data/manifest-v2.json`，在相同的 19 个逻辑文件中只为 `GlobeLandmarks.plist` 增加 `packed`。两个清单分别递增版本，新版版本号高于旧版。新装按 `packed.path` 从 `timetrails/` 下载并核对实际字节和 SHA-256，旧用户可继续使用已校验的 plist。工具逐项验证两种格式的 ID 和原始图形完全相同。
 
 年鉴的高清主题为单张图片资源包，位于 `yearbook/art/`。App 以随包的 `AnnualArt.json` 为准，`map-data/annual-art.json` 供站点校验使用。封面沿用原 JPEG 地址。仅在需要新图时从 TimeTrails 仓库运行 `python3 comm/annual_art/package.py --output "$art"` 生成待发布图案、App 索引和离线小图，保留这次产物。只更新地图时复用已发布文件和对应 App 索引。更新完旧清单与上游文件后，在本站根目录执行以下命令。
 
@@ -152,14 +157,32 @@ cp public/timetrails/yearbook/art/*.car "$art/"
 cp public/timetrails/map-data/annual-art.json "$art/AnnualArt.json"
 next=$(node -p "Math.max(...['manifest', 'manifest-v2'].map(n => require('./public/timetrails/map-data/'+n+'.json').revision))+1")
 python3 scripts/app-packs.py --revision "$next" --app "$app" --art "$art"
+python3 scripts/app-packs.py --check
+```
+
+### 到访城市增量
+
+第三代清单从第二代派生，首次版本号为 3。19 份文件中仅更新 `CityBoundaries.sqlite` 的安装大小和 SHA-256，并为其增加 `visitIndex`。原有 `parts` 仍是同一套基础分片。到访统计先按行政区归属确定 `visitID`，用主库 `visit_cities` 读取对应的名称、地区、坐标和时区。图鉴和地标可按同一编号另行下载。该表只包含公共地理资料。
+
+使用 TimeTrails 的 `comm/city_icons/boundaries/visit_cities.py` 在同批源文件上生成到访表，保留原始基础主库。以下命令在本站根目录生成新版清单。若首次生成，将 `next` 设为大于第二代清单版本号的整数。
+
+```sh
+app=../TimeTrails/TimeTrails/TimeTrails/SupportFiles
+next=$(node -p "Math.max(...['manifest-v2','manifest-v3'].map(n => require('./public/timetrails/map-data/'+n+'.json').revision))+1")
+python3 scripts/visit-index.py --source "$app" --revision "$next"
+python3 scripts/visit-index.py --check
 python3 scripts/check-assets.py
 ```
 
-打包新内置数据时，将与这 19 份源文件匹配的 `manifest-v2.json` 复制到 `TimeTrails/TimeTrails/SupportFiles/MapResourceCatalog.json`，在 TimeTrails 仓库运行 `python3 -B comm/tests/run_map_resource_regressions.py --site ../sxxw-assets/public/timetrails`。只更新远程数据时，保留旧版 App 及其内置清单。
+`--check` 仅使用发布目录，先还原并核验基础三库，再向临时主库写入增量。逐库检查行政区的到访编号与点亮区域一致，检查三库编号的并集与 `visit_cities` 一一对应，并逐项对照图鉴资料。
+
+安装时按 `visitIndex.baseBytes` 和 `baseSha256` 核验基础主库。可复用通过核验的已安装副本，或下载并还原原始分片。单独下载 `visitIndex.part`，校验大小和 SHA-256 后解压，压缩前后上限分别为 32 MiB 和 24 MiB。增量无文件头，每条记录由 4 字节小端无符号页号（从 0 开始）和 4096 字节页面组成。按严格递增的页号覆盖临时副本，追加时不得留空。核对最终主库的大小、SHA-256、数据库版本和 `visitIndex.rows` 后再启用。
+
+更新 App 的内置清单时，将与这 19 份源文件匹配的 `manifest-v3.json` 复制到 `TimeTrails/TimeTrails/SupportFiles/MapResourceCatalog.json`，在 TimeTrails 仓库运行 `python3 -B comm/tests/run_map_resource_regressions.py --site ../sxxw-assets/public/timetrails`。只更新远程数据时，保留旧版 App 及其内置清单。
 
 客户端按数组顺序核验并拼接每个文件的下载项。`encoding` 为 `gzip` 时解压拼接结果，为 `raw` 时保留原始字节。用文件级别的 `bytes` 和 `sha256` 核对安装内容，用 `boundaryApplicationId` 核对三库批次。整套校验完成后再切换版本。网页的城市和分区预览包仅用于浏览器展示。
 
-发布后可一次校验全部线上资源。`--resources` 会检查图鉴和分区清单、各份索引及其引用的所有预览包。JSON 文件应返回 `application/json`，二进制预览包应返回 `application/octet-stream`。每份索引和预览包都会核对字节数及 SHA-256。`--map-data` 核对 App 清单与全部下载项，已有校验结果会复用。
+发布后可一次校验全部线上资源。`--resources` 会检查图鉴和分区清单、各份索引及其引用的所有预览包。JSON 文件应返回 `application/json`，二进制预览包应返回 `application/octet-stream`。每份索引和预览包都会核对字节数及 SHA-256。`--map-data` 核对三代 App 清单与全部下载项，包括到访增量，已有校验结果会复用。
 
 ```sh
 node scripts/verify-host.mjs https://assets.sxxw.site/ --all --boundaries --resources --map-data

@@ -119,5 +119,17 @@ if (mapData) {
   await match('timetrails/' + part.path, 'application/octet-stream')
   const art = JSON.parse(await match('timetrails/map-data/annual-art.json', 'application/json'))
   for (const item of art.items) await match(yearbook + 'art/' + item.image, 'application/octet-stream')
-  console.log('已验证新版地图清单、地标及', art.items.length, '份年鉴图案')
+  const current = JSON.parse(await match('timetrails/map-data/manifest-v3.json', 'application/json'))
+  assert(current.revision > catalog.revision)
+  const main = data => data.files.find(item => item.name === 'CityBoundaries.sqlite')
+  const {baseBytes, baseSha256, rows, part: delta} = main(current).visitIndex
+  assert.equal(baseBytes, main(catalog).bytes)
+  assert.equal(baseSha256, main(catalog).sha256)
+  assert.deepEqual(main(current).parts, main(catalog).parts)
+  assert.match(delta.sha256, /^[a-f0-9]{64}$/)
+  assert.equal(delta.path, `map-data/archives/CityBoundaries-${delta.sha256.slice(0, 24)}.visits.gz`)
+  const name = 'timetrails/' + delta.path
+  await match(name, 'application/gzip', 120000)
+  assert.deepEqual(verified.get(name), {mime: 'application/gzip', bytes: delta.bytes, sha256: delta.sha256})
+  console.log('已验证 v2 与 v3 地图清单、', rows, '个到访城市的增量、地标及', art.items.length, '份年鉴图案')
 }
