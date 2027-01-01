@@ -33,7 +33,8 @@ class PageLinks(HTMLParser):
 
 
 def check_public():
-    for name in ("index.html", "404.html", "_headers"):
+    # Cached copies of the old yearbook homepage still request these two files.
+    for name in ("index.html", "404.html", "_headers", "yearbook.css", "yearbook.js"):
         path = PUBLIC / name
         if not path.is_file() or not path.stat().st_size:
             raise SystemExit(f"缺少文件或文件为空 public/{name}")

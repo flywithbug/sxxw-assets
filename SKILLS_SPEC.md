@@ -15,7 +15,7 @@
 
 ## 保持旧版可用
 
-- **保留旧下载地址与字节**，包括旧清单引用、当前清单已不再列出的图片、分片、图集、归档和预览包。保留 `boundaries/parts/` 和 `resources/files/` 等历史路径。迁移页面时检查旧首页引用的 CSS、JS 和深链接。
+- **保留旧下载地址与字节**，包括旧清单引用、当前清单已不再列出的图片、分片、图集、归档和预览包。保留 `boundaries/parts/` 和 `resources/files/` 等历史路径。迁移页面时检查旧首页引用的 CSS、JS 和深链接。旧版年鉴首页依赖 `public/yearbook.css` 和 `public/yearbook.js`，即使新版页面不再引用，统一检查仍要求两者存在且非空。
 - **按清单类型解析路径**。年鉴、边界、素材、城市预览的相对路径以各自清单所在目录为准。App 的 [map-data/manifest.json](public/timetrails/map-data/manifest.json) 中 `parts[].path` 相对 `/timetrails/`。继续兼容已有客户端的字段、编码、文件集合和校验方式。格式有破坏性变化时，保留旧入口并先验证新旧客户端。
 - **区分托管和客户端限制**。Pages 的单文件上限为 25 MiB。App 每个下载项最多 24 MiB，清单最多 128 KiB，整套下载最多 384 MiB，解压后最多 512 MiB。每份边界库按顺序拼接全部分片后再解压。分别核对下载项、还原文件的字节数和 SHA-256，三库 `application_id` 与图鉴和 App 清单一致。
 - **App 清单有任何内容变化都要递增 `revision`**，包括仅调整 `requiredRevisions`。只为明确指定的 `lightMap`、`globe`、`puzzle`、`atlas` 设置最低版本，范围为 1 到本次版本，其他功能继承原要求。仅调最低版本时，`files` 连同所有分片必须保持一致。回退数据也要用更高版本重新发布，避免客户端拒绝降级。
