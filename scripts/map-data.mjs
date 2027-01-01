@@ -8,15 +8,16 @@ import {fileURLToPath} from 'node:url'
 import {parseArgs} from 'node:util'
 import {createGunzip, gzipSync, gunzipSync} from 'node:zlib'
 
-const {values: {source, revision, check}} = parseArgs({options: {
+const {values: {source, revision, check, require: requirements = []}} = parseArgs({options: {
   source: {type: 'string'},
   revision: {type: 'string'},
+  require: {type: 'string', multiple: true},
   check: {type: 'boolean', default: false}
 }})
 const validRevision = value => Number.isInteger(value) && value > 0 && value <= 0x7fffffff
-assert(check ? source === undefined && revision === undefined :
+assert(check ? source === undefined && revision === undefined && requirements.length === 0 :
   source && /^[1-9][0-9]*$/.test(revision) && validRevision(Number(revision)),
-  '请指定 --source <SupportFiles 目录> --revision <正整数> 或 --check')
+  '请指定 --source <SupportFiles 目录> --revision <正整数> [--require 功能=最低版本] 或 --check')
 
 const root = fileURLToPath(new URL('../public/timetrails/', import.meta.url))
 const folder = path.join(root, 'map-data')
@@ -41,6 +42,30 @@ function readManifest(directory) {
   const manifest = JSON.parse(fs.readFileSync(path.join(root, directory, 'manifest.json')))
   assert.equal(manifest.schemaVersion, 1, directory)
   return manifest
+}
+
+function requiredRevisions(previous, target) {
+  const features = ['lightMap', 'globe', 'puzzle', 'atlas']
+  const inherited = previous?.requiredRevisions
+  if (inherited !== undefined) {
+    assert(inherited && typeof inherited === 'object' && !Array.isArray(inherited), 'requiredRevisions 必须是对象')
+    for (const [feature, minimum] of Object.entries(inherited)) {
+      assert(features.includes(feature), '未知的资源功能 ' + feature)
+      assert(validRevision(minimum) && minimum <= previous.revision, '资源最低版本无效 ' + feature)
+    }
+  }
+  if (!requirements.length) return inherited
+  const changes = new Map()
+  for (const value of requirements) {
+    const match = /^([A-Za-z]+)=([1-9][0-9]*)$/.exec(value)
+    assert(match && features.includes(match[1]), '无效的 --require ' + value)
+    const feature = match[1]
+    const minimum = Number(match[2])
+    assert(!changes.has(feature), '重复指定资源最低版本 ' + feature)
+    assert(validRevision(minimum) && minimum <= target, '资源最低版本不能超过发布版本 ' + feature)
+    changes.set(feature, minimum)
+  }
+  return {...inherited, ...Object.fromEntries(changes)}
 }
 
 function filePath(prefix, name, sha256, suffix = '') {
@@ -172,6 +197,8 @@ if (previous) {
   assert(validRevision(previous.revision), 'App 资源版本号无效')
   if (!check) assert(Number(revision) >= previous.revision, 'App 资源版本号不能回退')
 }
+const targetRevision = check ? previous.revision : Number(revision)
+const minimums = requiredRevisions(previous, targetRevision)
 const boundaries = readManifest('boundaries')
 const globe = readManifest('resources').collections.find(group => group.id === 'globe')
 const guide = readManifest('city-guide')
@@ -191,8 +218,8 @@ if (!check) {
   }
 }
 for (const name of supplements) files.push(supplementalFile(name, previous?.files.find(file => file.name === name)))
-const manifest = {schemaVersion: 1, revision: check ? previous.revision : Number(revision),
-  boundaryApplicationId: boundaries.applicationId, files}
+const manifest = {schemaVersion: 1, revision: targetRevision, boundaryApplicationId: boundaries.applicationId, files}
+if (minimums !== undefined) manifest.requiredRevisions = minimums
 const parts = files.flatMap(file => file.parts)
 const total = entries => entries.reduce((sum, entry) => sum + entry.bytes, 0)
 // Keep publication within the size limits accepted by MapResourceManifest on iOS.
