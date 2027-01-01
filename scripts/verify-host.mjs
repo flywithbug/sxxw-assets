@@ -112,3 +112,12 @@ if (mapData) {
   }
   console.log('已验证', base.href, 'App 地图与图鉴第', manifest.revision, '版及', parts.length, '个下载项')
 }
+
+if (mapData) {
+  const catalog = JSON.parse(await match('timetrails/map-data/manifest-v2.json', 'application/json'))
+  const part = catalog.files.find(item => item.name === 'GlobeLandmarks.plist').packed
+  await match('timetrails/' + part.path, 'application/octet-stream')
+  const art = JSON.parse(await match('timetrails/map-data/annual-art.json', 'application/json'))
+  for (const item of art.items) await match(yearbook + 'art/' + item.image, 'application/octet-stream')
+  console.log('已验证新版地图清单、地标及', art.items.length, '份年鉴图案')
+}

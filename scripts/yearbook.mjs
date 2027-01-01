@@ -65,6 +65,8 @@ function publish(dir, name, selected, bundled) {
   writeOrCheck(dir, name, manifest)
   for (const file of fs.readdirSync(dir)) {
     if (file === name || wanted.has(file) || file === '.DS_Store') continue
+    if (!bundled && file === "art" && fs.statSync(path.join(dir, file)).isDirectory()) continue
+    if (bundled && ["AnnualArt.json", "AnnualPreviews.plist"].includes(file)) continue
     const match = file.match(hashedName)
     assert(match, '发现未管理的文件 ' + file)
     const filename = path.join(dir, file)

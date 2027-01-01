@@ -138,7 +138,24 @@ node scripts/map-data.mjs --check
 
 生成器会核对三库和图集的原始字节，并将 `CityPuzzleDistricts.sqlite`、`CityVisitNames.json`、`GeographicNames.json`、`OSMCityNames.tsv`、`OSMLocalNames.tsv` 和 `WorldCities.sqlite` 分别压缩。归档文件名使用压缩后 SHA-256 的前 24 位。相同版本只允许重复生成相同清单。保留所有历史下载地址，回退数据时也应生成更高版本。若同步更新 App 随包资源，将与这些文件一致的清单复制为 `SupportFiles/MapResourceCatalog.json`。
 
-打包新内置数据时，将与这 19 份源文件匹配的清单复制到 `TimeTrails/TimeTrails/SupportFiles/MapResourceCatalog.json`，在 TimeTrails 仓库运行 `python3 -B comm/tests/run_map_resource_regressions.py --site ../sxxw-assets/public/timetrails`。只更新远程数据时，保留旧版 App 及其内置清单。
+### 分块地标与年鉴图片
+
+旧版继续使用 `map-data/manifest.json` 和原始 plist。新版使用 `map-data/manifest-v2.json`，在相同的 19 个逻辑文件中只为 `GlobeLandmarks.plist` 增加 `packed`。两个清单分别递增版本，新版版本号高于旧版。新装按 `packed.path` 从 `timetrails/` 下载并核对实际字节和 SHA-256，旧用户可继续使用已校验的 plist。工具逐项验证两种格式的 ID 和原始图形完全相同。
+
+年鉴的高清主题为单张图片资源包，位于 `yearbook/art/`。App 以随包的 `AnnualArt.json` 为准，`map-data/annual-art.json` 供站点校验使用。封面沿用原 JPEG 地址。仅在需要新图时从 TimeTrails 仓库运行 `python3 comm/annual_art/package.py --output "$art"` 生成待发布图案、App 索引和离线小图，保留这次产物。只更新地图时复用已发布文件和对应 App 索引。更新完旧清单与上游文件后，在本站根目录执行以下命令。
+
+```sh
+app=../TimeTrails/TimeTrails/TimeTrails/SupportFiles
+# 复用线上图案时建立临时输入目录。若已生成新图案，直接使用其输出目录。
+art=$(mktemp -d)
+cp public/timetrails/yearbook/art/*.car "$art/"
+cp public/timetrails/map-data/annual-art.json "$art/AnnualArt.json"
+next=$(node -p "Math.max(...['manifest', 'manifest-v2'].map(n => require('./public/timetrails/map-data/'+n+'.json').revision))+1")
+python3 scripts/app-packs.py --revision "$next" --app "$app" --art "$art"
+python3 scripts/check-assets.py
+```
+
+打包新内置数据时，将与这 19 份源文件匹配的 `manifest-v2.json` 复制到 `TimeTrails/TimeTrails/SupportFiles/MapResourceCatalog.json`，在 TimeTrails 仓库运行 `python3 -B comm/tests/run_map_resource_regressions.py --site ../sxxw-assets/public/timetrails`。只更新远程数据时，保留旧版 App 及其内置清单。
 
 客户端按数组顺序核验并拼接每个文件的下载项。`encoding` 为 `gzip` 时解压拼接结果，为 `raw` 时保留原始字节。用文件级别的 `bytes` 和 `sha256` 核对安装内容，用 `boundaryApplicationId` 核对三库批次。整套校验完成后再切换版本。网页的城市和分区预览包仅用于浏览器展示。
 

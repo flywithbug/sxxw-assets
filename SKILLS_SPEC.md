@@ -9,6 +9,7 @@
 | 足迹年鉴 | 在[源目录](source/yearbook/) 按需修改文案或原图，运行 [yearbook.mjs](scripts/yearbook.mjs) | 地区、年份和主题联合唯一。另核对新图为 780 × 1688 无字 JPEG，替换后新旧图片都能下载。只改文案时复用原图 |
 | 边界库、地球数据、插图 | 使用同批 TimeTrails 源文件，按需运行 [boundaries.mjs](scripts/boundaries.mjs) 和 [resources.mjs](scripts/resources.mjs) | 三库批次一致并保留署名，分片顺序和解压后内容正确。检查改动是否影响下游索引与 App 清单 |
 | 城市目录、归属、分区 | 按依赖运行 [city-guide.py](scripts/city-guide.py) 和 [city-districts.py](scripts/city-districts.py) | 目录与预览包对应同版图鉴。区分[行政面、代表点和待核实条目](docs/city-boundary-relations.md)，按[分区依据](docs/city-districts.md)验证子地名 |
+| 分块地标与年鉴图案 | 复用原始地标、封面和上游清单，运行 [app-packs.py](scripts/app-packs.py) | 逐幅对照旧图，校验主题文件与 App 索引、不可变地址。新旧地图清单分别递增，保留旧下载和安装兼容性 |
 | App 地图资源及最低版本 | 先更新受影响的上游产物，最后用 [map-data.mjs](scripts/map-data.mjs) 生成整套清单 | 对比上一版的文件名、路径、散列、版本和功能要求。核对实际安装结果 |
 | 预览页面和下载交互 | 在 [public/](public/) 维护 HTML、CSS、JS 和 Worker，保留相对路径 | 用本地静态站验证受影响页面的窄屏和桌面布局、筛选、详情、下载与失败恢复。地图改动还要验证切换区域和分区选择 |
 | 发布或校验逻辑 | 对照 [工作流](.github/workflows/check-assets.yml)、[统一检查](scripts/check-assets.py)、[线上检查](scripts/verify-host.mjs) 和 [响应头](public/_headers) | 验证正常资源通过、相关损坏样本在临时目录被拦截。仅改文档或技能时核对链接、示例、元数据和差异 |
@@ -24,7 +25,7 @@
 ## 发布前
 
 1. 从 GitHub 和 Pages 记录当前远端与生产 SHA，核对即将推送的所有提交。用 `git status -sb` 和 `git diff --cached --name-status` 单独检查未跟踪文件及已暂存的删除。用 `git diff --no-renames --name-status --diff-filter=DMT "$base" "$candidate" -- public/` 对比生产和候选提交，逐项区分允许更新的页面、清单和必须保留的下载文件。
-2. 在候选版本根目录执行 `python3 scripts/check-assets.py`。它验证页面入口、静态引用、大小及六类资源。它只看当前文件，历史地址和版本变化要另与基准提交比较。涉及城市和地图时，加跑 [README 中的五组测试](README.md#城市图鉴与地图预览)。
+2. 在候选版本根目录执行 `python3 scripts/check-assets.py`。它验证页面入口、静态引用、大小及各类资源。它只看当前文件，历史地址和版本变化要另与基准提交比较。涉及城市和地图时，加跑 [README 中的五组测试](README.md#城市图鉴与地图预览)。
 3. App 清单或安装约定变化时，有对应 TimeTrails 工程的 macOS 环境可从该工程根目录运行 `python3 -B comm/tests/run_map_resource_regressions.py --site ../sxxw-assets/public/timetrails`。使用独立候选目录时替换 `--site` 路径。核验正常安装、损坏拒绝和旧版恢复。无法执行时说明缺失条件。
 
 ## 发布与线上验收
@@ -33,7 +34,7 @@
 | --- | --- |
 | GitHub | `flywithbug/sxxw-assets` 的 `main` 指向预期 SHA。检查该次 push 触发的 `Check static assets`，包括功能测试、历史文件保护和版本递增检查 |
 | Cloudflare Pages | 项目 `sxxw-assets` 的生产分支为 `main`，根目录为仓库根，Build command 为 `python3 scripts/check-assets.py`，输出目录为 `public`。Production 部署成功，提交与预期一致 |
-| 线上下载 | 从目标提交运行下方命令。脚本只遍历当前清单。对受影响的旧 URL 另验 HTTP 200、MIME 和原始字节，复核页面入口及缓存头 |
+| 线上下载 | 从目标提交运行下方命令。脚本遍历当前两版地图清单、年鉴封面和主题包。对受影响的旧 URL 另验 HTTP 200、MIME 和原始字节，复核页面入口及缓存头 |
 
 GitHub Actions 与 Pages 的 Git 集成独立触发。推送 `main` 即可触发生产部署，Actions 失败不会自动拦截 Pages。变更构建命令时先推送脚本，再修改项目设置，并重新部署目标提交，检查新部署的 Build settings 和结果。只查看配置时以后台当前值为准。
 
