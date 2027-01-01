@@ -1,0 +1,224 @@
+{
+  "schemaVersion": 1,
+  "atlasSha256": "8f2507bc18774972108f2232110664f3d464612e1b94dee2d9c355606ddf1c92",
+  "packs": [
+    {
+      "path": "data/districts-98a54383abd3e6a39760171a.bin",
+      "bytes": 200994,
+      "sha256": "98a54383abd3e6a39760171a34994655605fd2ab2546666bec3e9890915926b0"
+    },
+    {
+      "path": "data/districts-ffa1d3fcdc001cbf50eb5d47.bin",
+      "bytes": 364054,
+      "sha256": "ffa1d3fcdc001cbf50eb5d47bc2c32b0b5538d491db5937a124ed2928826a93c"
+    },
+    {
+      "path": "data/districts-0f5b58207ca00f2da857a7ac.bin",
+      "bytes": 99065,
+      "sha256": "0f5b58207ca00f2da857a7ac64eabbc4c38557eddcac6c603816f7ed1f5d3c3c"
+    },
+    {
+      "path": "data/districts-306efe9c6e39d8867be95926.bin",
+      "bytes": 42578,
+      "sha256": "306efe9c6e39d8867be9592629bd602abd3ad78bdea1f0fdcbd6741a1606fc68"
+    },
+    {
+      "path": "data/districts-0b449f94e0da44ec201fde1a.bin",
+      "bytes": 45979,
+      "sha256": "0b449f94e0da44ec201fde1ab257fdab745044771339cafa9e77dce944b4f45c"
+    },
+    {
+      "path": "data/districts-b660aa794940596cdd54fb27.bin",
+      "bytes": 110394,
+      "sha256": "b660aa794940596cdd54fb27551f68d14e783c999264e16fd763d54cdc9979d6"
+    },
+    {
+      "path": "data/districts-865de9ba4a3d4c8835084ec8.bin",
+      "bytes": 17924,
+      "sha256": "865de9ba4a3d4c8835084ec8bf2d930e8a07cf1fdb561d9c984c63b13cc95adc"
+    },
+    {
+      "path": "data/districts-1b03c0cec74c4983b744ed9c.bin",
+      "bytes": 84679,
+      "sha256": "1b03c0cec74c4983b744ed9c8a4c5ab0f33b2599a40105f178b22d52aae2ffea"
+    },
+    {
+      "path": "data/districts-0a0eb346dd2941501b4d4eaa.bin",
+      "bytes": 252382,
+      "sha256": "0a0eb346dd2941501b4d4eaa40c608c50eae1ea6e563a598cdec7a86252ee28e"
+    }
+  ],
+  "byId": {
+    "5128581": [
+      0,
+      "",
+      "纽约"
+    ],
+    "5125771": [
+      0,
+      "US-NYC-1",
+      "纽约"
+    ],
+    "5110266": [
+      0,
+      "US-NYC-2",
+      "纽约"
+    ],
+    "5110302": [
+      0,
+      "US-NYC-3",
+      "纽约"
+    ],
+    "5133273": [
+      0,
+      "US-NYC-4",
+      "纽约"
+    ],
+    "5139568": [
+      0,
+      "US-NYC-5",
+      "纽约"
+    ],
+    "2643743": [
+      1,
+      "",
+      "伦敦"
+    ],
+    "2643741": [
+      1,
+      "GB-E09000001",
+      "伦敦"
+    ],
+    "2656295": [
+      1,
+      "GB-E09000003",
+      "伦敦"
+    ],
+    "2655775": [
+      1,
+      "GB-E09000004",
+      "伦敦"
+    ],
+    "3345437": [
+      1,
+      "GB-E09000007",
+      "伦敦"
+    ],
+    "2651817": [
+      1,
+      "GB-E09000008",
+      "伦敦"
+    ],
+    "2649997": [
+      1,
+      "GB-E09000010",
+      "伦敦"
+    ],
+    "adm-gb-9080712b85229688010924": [
+      1,
+      "GB-E09000015",
+      "伦敦"
+    ],
+    "2646895": [
+      1,
+      "GB-E09000017",
+      "伦敦"
+    ],
+    "2646517": [
+      1,
+      "GB-E09000018",
+      "伦敦"
+    ],
+    "2646003": [
+      1,
+      "GB-E09000019",
+      "伦敦"
+    ],
+    "6690829": [
+      1,
+      "GB-E09000021",
+      "伦敦"
+    ],
+    "2636503": [
+      1,
+      "GB-E09000029",
+      "伦敦"
+    ],
+    "1850147": [
+      2,
+      "",
+      "东京"
+    ],
+    "13353695": [
+      2,
+      "JP-13102",
+      "东京"
+    ],
+    "13353696": [
+      2,
+      "JP-13103",
+      "东京"
+    ],
+    "8469289": [
+      2,
+      "JP-13111",
+      "东京"
+    ],
+    "8715035": [
+      2,
+      "JP-13114",
+      "东京"
+    ],
+    "8469285": [
+      2,
+      "JP-13117",
+      "东京"
+    ],
+    "8469284": [
+      2,
+      "JP-13122",
+      "东京"
+    ],
+    "1853909": [
+      3,
+      "",
+      "大阪"
+    ],
+    "1835848": [
+      4,
+      "",
+      "首尔"
+    ],
+    "1609350": [
+      5,
+      "",
+      "曼谷"
+    ],
+    "2988507": [
+      6,
+      "",
+      "巴黎"
+    ],
+    "2950159": [
+      7,
+      "",
+      "柏林"
+    ],
+    "2761369": [
+      8,
+      "",
+      "维也纳"
+    ]
+  },
+  "credits": [
+    "NYC Department of City Planning, Borough Boundaries, clipped to shoreline. NYC Open Data https://data.cityofnewyork.us/d/gthc-hcne\nhttps://www.nyc.gov/home/terms-of-use.page\nhttps://data.cityofnewyork.us/resource/gthc-hcne.geojson",
+    "Local Authority Districts (December 2025), UK BFE. Source: Office for National Statistics licensed under the Open Government Licence v.3.0. Contains OS data © Crown copyright and database right 2026. https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/",
+    "出典：「国土数値情報（行政区域データ）」（国土交通省）（2026年12月28日取得） （2026年1月1日時点）https://nlftp.mlit.go.jp/ksj/gml/datalist/KsjTmplt-N03-2026.html https://nlftp.mlit.go.jp/ksj/other/agreement_01.html CC BY 4.0 https://creativecommons.org/licenses/by/4.0/ 。TimeTrails が行政区の抽出、座標変換、区ごとの統合、東京の共有境界の微小なずれの調整と英語名・中国語名の追加を行いました。地域コード照合：政府統計の総合窓口（e-Stat）https://www.e-stat.go.jp/municipalities/cities/areacode https://www.e-stat.go.jp/terms-of-use",
+    "出典：「国土数値情報（行政区域データ）」（国土交通省）（2026年12月28日取得） （2026年1月1日時点）https://nlftp.mlit.go.jp/ksj/gml/datalist/KsjTmplt-N03-2026.html https://nlftp.mlit.go.jp/ksj/other/agreement_01.html CC BY 4.0 https://creativecommons.org/licenses/by/4.0/ 。TimeTrails が行政区の抽出、座標変換、区ごとの統合、東京の共有境界の微小なずれの調整と英語名・中国語名の追加を行いました。地域コード照合：政府統計の総合窓口（e-Stat）https://www.e-stat.go.jp/municipalities/cities/areacode https://www.e-stat.go.jp/terms-of-use",
+    "Overture Maps Foundation, Divisions 2026-12-16.0 https://docs.overturemaps.org/attribution/#divisions ODbL 1.0 https://opendatacommons.org/licenses/odbl/1-0/ . Extracted and labeled by TimeTrails. © OpenStreetMap contributors https://www.openstreetmap.org/copyright . Name and code references: Seoul Metropolitan Government https://english.seoul.go.kr/city-hall/organization-chart/5-districts/ and https://www.data.go.kr/data/15162146/fileData.do",
+    "Overture Maps Foundation, Divisions 2026-12-16.0 https://docs.overturemaps.org/attribution/#divisions ODbL 1.0 https://opendatacommons.org/licenses/odbl/1-0/ . Extracted and labeled by TimeTrails. geoBoundaries gbOpen THA-ADM2-78962969, Runfola et al. https://doi.org/10.1371/journal.pone.0231866 (Overture source license: CC BY 4.0 https://creativecommons.org/licenses/by/4.0/). Original data: Royal Thai Survey Department, OCHA ROAP, Thailand districts 2019 https://data.humdata.org/dataset/thailand-administrative-boundaries https://www.geoboundaries.org/api/current/gbOpen/THA/ADM2/ CC BY 3.0 IGO https://creativecommons.org/licenses/by/3.0/igo/ . Thai names and codes checked against Bangkok Metropolitan Administration https://webportal.bangkok.go.th/ard/page/sub/30989/การแบ่งพื้นที่เขตปกครอง-50-เขต",
+    "IGN — ADMIN EXPRESS COG 2026, arrondissements municipaux de Paris. https://geoservices.ign.fr/adminexpress · Licence Ouverte 2.0 https://www.data.gouv.fr/pages/legal/licences/etalab-2-0",
+    "Geoportal Berlin — ALKIS Berlin Bezirke. Senatsverwaltung für Stadtentwicklung, Bauen und Wohnen Berlin. Datenlizenz Deutschland – Zero – Version 2.0 https://www.govdata.de/dl-de/zero-2-0",
+    "Datenquelle: Stadt Wien – data.wien.gv.at · Bezirksgrenzen Wien (2026-11-26). https://www.data.gv.at/datasets/2ee6b8bf-6292-413c-bb8b-bd22dbb2ad4b · CC BY 4.0 https://creativecommons.org/licenses/by/4.0/ · Adapted for TimeTrails."
+  ]
+}

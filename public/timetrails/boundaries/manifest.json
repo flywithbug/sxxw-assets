@@ -1,0 +1,72 @@
+{
+  "schemaVersion": 1,
+  "applicationId": 1437927349,
+  "sqliteSchemaVersion": 2,
+  "compression": "gzip",
+  "maxPartBytes": 25165824,
+  "databases": [
+    {
+      "name": "CityBoundaries.sqlite",
+      "bytes": 96763904,
+      "sha256": "eadddd56ba5471346d39c3d676176a2aa26b747730a970ed1b2fc2c69189b0f1",
+      "md5": "c1249f9171274b27daa2ff44619f0ada",
+      "compressedBytes": 66394162,
+      "compressedSha256": "0150613717bc6a345d21ea537229831b1b00ca83656759a799419dc5e7de00fe",
+      "compressedMd5": "3efb0499da801d3511e8a2c93f477a12",
+      "parts": [
+        {
+          "path": "archives/d747db9d862128545dc82c5b/CityBoundaries.sqlite.gz.part-01",
+          "bytes": 25165824,
+          "sha256": "34640d89c59f60fb89b5fbfc6b434aae21d66182eec903339891daa04bba1b9b"
+        },
+        {
+          "path": "archives/d747db9d862128545dc82c5b/CityBoundaries.sqlite.gz.part-02",
+          "bytes": 25165824,
+          "sha256": "2fa66038dbcbf600f05f93cf6a3bdfb3585e1544e298ee97c12e7d07874d4b73"
+        },
+        {
+          "path": "archives/d747db9d862128545dc82c5b/CityBoundaries.sqlite.gz.part-03",
+          "bytes": 16062514,
+          "sha256": "b0bf67b68c21cd8888b7eba436d01403cc35e07f930933f6ce19e3ce6b04624a"
+        }
+      ]
+    },
+    {
+      "name": "CityBoundaries-US.sqlite",
+      "bytes": 30011392,
+      "sha256": "93c698e997f41d53fcef7b7b912db5b80b429dead6134b95eb3ef160dc58115a",
+      "md5": "ba59d3b6a75a4236f534afcea51ad40f",
+      "compressedBytes": 19288942,
+      "compressedSha256": "0dc16d2ff3648498b0005e1f128505457c0d9eb130e37a0e840968dcc8081a39",
+      "compressedMd5": "1fd3e08244fb8d4e4871c93d15488993",
+      "parts": [
+        {
+          "path": "archives/d747db9d862128545dc82c5b/CityBoundaries-US.sqlite.gz.part-01",
+          "bytes": 19288942,
+          "sha256": "0dc16d2ff3648498b0005e1f128505457c0d9eb130e37a0e840968dcc8081a39"
+        }
+      ]
+    },
+    {
+      "name": "CityBoundaries-World.sqlite",
+      "bytes": 45690880,
+      "sha256": "9fe418da8f87215de77116ea7f28d0a187639934619bd9f2b24ce31f33eca0b1",
+      "md5": "c99587b4b1151dd357bff7d1c3d24afe",
+      "compressedBytes": 30534102,
+      "compressedSha256": "17d21326a6e808eac6b36af3d4f3e29ac666329ce1b5ddad65f3b363d199512e",
+      "compressedMd5": "ac1353683ba963ffefc5547c773c5ae0",
+      "parts": [
+        {
+          "path": "archives/d747db9d862128545dc82c5b/CityBoundaries-World.sqlite.gz.part-01",
+          "bytes": 25165824,
+          "sha256": "ee185612a1b479f18a0670405841e57ffd4c3aee7b05ae05cd9ad425de9cf588"
+        },
+        {
+          "path": "archives/d747db9d862128545dc82c5b/CityBoundaries-World.sqlite.gz.part-02",
+          "bytes": 5368278,
+          "sha256": "4a6f057982632ecfb8e1ad35fce09a1dfdfddb06e833e082fb65caf9f8dffff4"
+        }
+      ]
+    }
+  ]
+}

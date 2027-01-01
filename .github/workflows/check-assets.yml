@@ -1,0 +1,83 @@
+name: Check static assets
+
+on:
+  pull_request:
+    branches: [main]
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  check-assets:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+
+      - name: Set up Node.js
+        uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: 24
+          package-manager-cache: false
+
+      - name: Verify catalogs and their files
+        shell: bash
+        run: |
+          node scripts/yearbook.mjs --check
+          node scripts/boundaries.mjs --check
+          node scripts/resources.mjs --check
+          python3 scripts/city-guide.py --check
+          python3 scripts/city-districts.py --check
+          node scripts/map-data.mjs --check
+
+      - name: Test city directory and map previews
+        shell: bash
+        run: |
+          python3 -B scripts/test_city_guide.py
+          python3 -B scripts/test_city_districts.py
+          node scripts/test-city-catalog.mjs
+          node scripts/test-city-map.mjs
+          node scripts/test-country-outlines.mjs
+
+      - name: Protect existing download paths
+        shell: bash
+        env:
+          BASE_REF: ${{ github.event.pull_request.base.sha || github.event.before || 'origin/main' }}
+        run: |
+          if [[ "$BASE_REF" =~ ^0+$ ]]; then
+            echo 'No previous commit to compare.'
+            exit 0
+          fi
+
+          changed="$(git diff --name-status --no-renames --diff-filter=DMT "$BASE_REF" HEAD -- \
+            public/timetrails/yearbook/ \
+            ':(exclude)public/timetrails/yearbook/manifest.json' \
+            public/timetrails/boundaries/archives/ \
+            public/timetrails/boundaries/parts/ \
+            public/timetrails/resources/archives/ \
+            public/timetrails/resources/data/ \
+            public/timetrails/resources/images/ \
+            public/timetrails/resources/files/ \
+            public/timetrails/map-data/archives/ \
+            public/timetrails/city-guide/data/)"
+          if [[ -n "$changed" ]]; then
+            printf 'Existing downloads were modified or removed:\n%s\n' "$changed" >&2
+            exit 1
+          fi
+
+          manifest=public/timetrails/map-data/manifest.json
+          if git cat-file -e "$BASE_REF:$manifest" 2>/dev/null && ! git diff --quiet "$BASE_REF" HEAD -- "$manifest"; then
+            git show "$BASE_REF:$manifest" | node -e '
+              const fs = require("node:fs")
+              const before = JSON.parse(fs.readFileSync(0))
+              const after = JSON.parse(fs.readFileSync(process.argv[1]))
+              if (!(after.revision > before.revision)) throw new Error("修改 App 资源清单必须递增 revision")
+            ' "$manifest"
+          fi

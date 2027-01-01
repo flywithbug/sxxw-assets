@@ -1,0 +1,212 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="下载 TimeTrails 全球城市图集、季节纹理和夜景底图文件。">
+  <title>图集与纹理 · SXXW 资源库</title>
+  <link rel="icon" href="./library-icon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="./library.css?v=city-map">
+  <script defer src="./resource-library.js?v=city-directory"></script>
+  <script type="module" src="./city-directory.js?v=city-map"></script>
+</head>
+<body data-collection="globe">
+  <svg class="icon-symbols" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+    <symbol id="i-layers" viewBox="0 0 24 24"><path d="m12 3-9 5 9 5 9-5-9-5ZM3 12l9 5 9-5M3 16l9 5 9-5"/></symbol>
+    <symbol id="i-image" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="3"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="m3 17 4-4 4 4 5-6 5 6"/></symbol>
+    <symbol id="i-database" viewBox="0 0 24 24"><ellipse cx="12" cy="5.5" rx="8" ry="3.5"/><path d="M4 5.5v13a8 3.5 0 0 0 16 0v-13M4 12a8 3.5 0 0 0 16 0"/></symbol>
+    <symbol id="i-compass" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="m15.5 8.5-2 5-5 2 2-5 5-2Z"/></symbol>
+    <symbol id="i-chevron" viewBox="0 0 24 24"><path d="m9 6 6 6-6 6"/></symbol>
+    <symbol id="i-download" viewBox="0 0 24 24"><path d="M12 3v12m-4-4 4 4 4-4M4 15v4a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-4"/></symbol>
+  </svg>
+  <div class="app">
+    <aside class="sidebar">
+      <a class="brand" href="./" aria-label="SXXW 资源库首页">
+        <span class="brand-mark"><svg class="icon"><use href="#i-layers"/></svg></span>
+        <span>SXXW <span class="brand-name">Assets</span></span>
+      </a>
+      <nav class="navigation" aria-label="资源分类">
+        <p class="nav-label">TimeTrails</p>
+        <a class="nav-item" href="./"><svg class="icon"><use href="#i-image"/></svg><span>足迹年鉴</span></a>
+        <a class="nav-item" href="./resources.html"><svg class="icon"><use href="#i-image"/></svg><span>年报插图</span></a>
+        <details class="nav-folder" open>
+          <summary class="nav-item">
+            <svg class="icon"><use href="#i-database"/></svg><span>数据与压缩包</span>
+            <svg class="icon folder-chevron"><use href="#i-chevron"/></svg>
+          </summary>
+          <div class="nav-subitems">
+            <a class="nav-item" href="./boundaries.html">行政区边界</a>
+            <a class="nav-item" id="city-nav" href="./downloads.html#city-directory">城市图鉴与目录</a>
+            <a class="nav-item" id="downloads-nav" href="./downloads.html" aria-current="page">图集与纹理</a>
+          </div>
+        </details>
+      </nav>
+    </aside>
+    <div class="workspace">
+      <header class="topbar">
+        <div class="topbar-inner">
+          <div class="breadcrumb">
+            <svg class="icon"><use href="#i-layers"/></svg><a href="./">资源库</a>
+            <svg class="icon chevron"><use href="#i-chevron"/></svg><strong>图集与纹理</strong>
+          </div>
+          <a class="button button-secondary" id="resource-manifest" href="./timetrails/resources/manifest.json" download>
+            <svg class="icon"><use href="#i-download"/></svg><span>下载清单</span><span class="file-type">JSON</span>
+          </a>
+        </div>
+      </header>
+      <main class="page">
+        <section class="hero boundary-hero" aria-labelledby="resource-title">
+          <svg class="icon boundary-hero-icon" aria-hidden="true"><use href="#i-compass"/></svg>
+          <div class="hero-content">
+            <p class="hero-brand">TimeTrails</p>
+            <h1 id="resource-title">图集与纹理</h1>
+            <p class="hero-description">全球城市图集、季节纹理、海陆地形与夜景底图。</p>
+          </div>
+        </section>
+        <details class="catalog city-directory" id="city-directory">
+          <summary class="city-directory-summary">
+            <span class="boundary-card-icon"><svg class="icon"><use href="#i-compass"/></svg></span>
+            <span class="city-summary-text"><strong>全球城市图鉴与目录</strong><span>按国家和地区、省州、城市或郡浏览</span></span>
+            <span class="result-count" id="city-total" hidden></span>
+            <svg class="icon folder-chevron"><use href="#i-chevron"/></svg>
+          </summary>
+          <div class="city-directory-content">
+            <p class="catalog-status" id="city-loading" role="status" hidden>正在解压并读取城市目录…</p>
+            <div class="catalog-status" id="city-failure" hidden>
+              <p id="city-error" role="alert"></p>
+              <button class="button button-secondary" id="city-retry" type="button">重新加载</button>
+            </div>
+            <div id="city-browser" hidden>
+              <div class="city-match-options" role="group" aria-label="按边界关联浏览">
+                <button class="button button-secondary" type="button" data-city-match="matched" aria-pressed="true">城市与行政区 <span id="city-matched-count"></span></button>
+                <button class="button button-secondary" type="button" data-city-match="shared" aria-pressed="false">地名归属 <span id="city-shared-count"></span></button>
+                <button class="button button-secondary" type="button" data-city-match="unmatched" aria-pressed="false">待核实 <span id="city-unmatched-count"></span></button>
+                <button class="button button-secondary" type="button" data-city-match="all" aria-pressed="false">全部目录 <span id="city-all-count"></span></button>
+              </div>
+              <div class="city-filter-note">
+                <p id="city-match-status" role="status"></p>
+                <button id="city-reset" type="button" class="button button-secondary" hidden>清除筛选</button>
+              </div>
+              <div class="city-filters">
+                <label>
+                  <span>国家和地区</span>
+                  <select id="city-region"><option value="">全部国家和地区</option></select>
+                </label>
+                <label>
+                  <span id="city-area-label">省 / 州</span>
+                  <select id="city-area" disabled><option value="">全部省州</option></select>
+                </label>
+                <label class="city-locality">
+                  <span id="city-locality-label">城市 / 郡</span>
+                  <select id="city-locality" disabled><option value="">全部城市和郡</option></select>
+                </label>
+                <label class="city-search">
+                  <span>搜索</span>
+                  <input id="city-search" type="search" autocomplete="off" placeholder="城市、别名、地标或 ID">
+                </label>
+              </div>
+              <div class="city-explorer">
+                <section class="city-list-pane" aria-labelledby="city-list-title">
+                  <div class="city-list-header">
+                    <h3 id="city-list-title">城市目录</h3>
+                    <span id="city-result-count" role="status"></span>
+                  </div>
+                  <div class="catalog-status" id="city-empty" hidden>
+                    <p>当前列表没有符合条件的条目</p>
+                    <button id="city-show-all" type="button" class="button button-secondary" hidden></button>
+                  </div>
+                  <ul class="city-results" id="city-results"></ul>
+                  <nav class="city-pagination" id="city-pagination" aria-label="城市目录分页" hidden>
+                    <button id="city-previous" type="button" class="button button-secondary">上一页</button>
+                    <span id="city-page"></span>
+                    <button id="city-next" type="button" class="button button-secondary">下一页</button>
+                  </nav>
+                </section>
+                <section class="city-profile" id="city-profile" aria-labelledby="city-profile-name" tabindex="-1" hidden>
+                  <header class="city-profile-heading">
+                    <div>
+                      <span class="city-profile-label">城市图鉴</span>
+                      <h3 id="city-profile-name"></h3>
+                      <p id="city-profile-english"></p>
+                    </div>
+                    <figure class="city-art">
+                      <div id="city-profile-art"></div>
+                      <p id="city-art-status" role="status"></p>
+                      <figcaption id="city-profile-landmark" hidden></figcaption>
+                    </figure>
+                  </header>
+                  <figure class="city-map" id="city-map" aria-label="区域地图">
+                    <div class="city-map-stage">
+                      <canvas id="city-map-main" role="img"></canvas>
+                      <button type="button" id="city-map-switch" hidden>
+                        <canvas id="city-map-inset" aria-hidden="true"></canvas>
+                        <span id="city-map-inset-name"></span>
+                        <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M14 4h6v6m0-6-7 7M10 20H4v-6m0 6 7-7"/></svg>
+                      </button>
+                      <p id="city-map-status" role="status">正在绘制地图…</p>
+                    </div>
+                    <figcaption>
+                      <span id="city-map-caption" aria-live="polite"></span>
+                      <select id="city-district" aria-label="高亮城市分区" hidden></select>
+                      <button id="city-map-retry" class="button button-secondary" type="button" hidden>重试</button>
+                    </figcaption>
+                  </figure>
+                  <details class="city-map-credit" id="city-map-credit" hidden>
+                    <summary>分区数据来源</summary>
+                    <p id="city-map-source"></p>
+                    <a id="city-map-download" download>下载该城市的分区数据</a>
+                  </details>
+                  <dl class="city-profile-facts">
+                    <div><dt>所在地区</dt><dd id="city-profile-area"></dd></div>
+                    <div><dt>目录 ID</dt><dd id="city-profile-id"></dd></div>
+                    <div><dt>坐标</dt><dd id="city-profile-coordinate"></dd></div>
+                    <div><dt>时区</dt><dd id="city-profile-time"></dd></div>
+                  </dl>
+                  <div class="city-boundary">
+                    <h4>行政边界</h4>
+                    <p id="city-boundary-status" role="status"></p>
+                    <div id="city-boundary-links"></div>
+                  </div>
+                </section>
+              </div>
+              <p class="city-credits">数据来源包括 GeoNames（CC BY 4.0）、Wikidata、國家教育研究院、Natural Earth、Who’s On First、© OpenStreetMap contributors（ODbL）、geoBoundaries、U.S. Census Bureau、Overture Maps 和 Mapzen Terrain Tiles。</p>
+            </div>
+          </div>
+        </details>
+        <p class="catalog-status resource-status" id="resource-loading" role="status" hidden>正在读取资源清单…</p>
+        <div class="catalog-status resource-status" id="resource-failure" hidden>
+          <p role="alert">资源清单加载失败。</p>
+          <button class="button button-secondary" id="resource-retry" type="button">重新加载</button>
+        </div>
+        <section class="catalog" id="resource-collection" aria-labelledby="globe-heading" hidden>
+          <div class="section-heading"><h2 id="globe-heading">数据下载</h2><span class="result-count" id="resource-count"></span></div>
+          <div id="resource-items"></div>
+        </section>
+        <noscript><p>下载 JSON 清单即可查看文件地址。</p></noscript>
+      </main>
+    </div>
+  </div>
+  <template id="resource-item">
+    <li class="resource-file">
+      <span class="boundary-card-icon"><svg class="icon"><use href="#i-database"/></svg></span>
+      <div class="resource-file-name">
+        <h3></h3>
+        <p class="boundary-filename resource-filename"></p>
+        <a class="city-jump" href="#city-directory" hidden>展开图鉴与目录</a>
+      </div>
+      <span class="resource-size"></span>
+      <a class="icon-button resource-download" download><svg class="icon"><use href="#i-download"/></svg></a>
+    </li>
+  </template>
+  <template id="city-row">
+    <li>
+      <button class="city-row" type="button" aria-pressed="false" aria-controls="city-profile">
+          <span class="city-row-title"><strong></strong><span class="city-row-english"></span></span>
+          <span class="city-row-area"></span>
+          <span class="city-row-kind" hidden></span>
+          <svg class="icon folder-chevron"><use href="#i-chevron"/></svg>
+      </button>
+    </li>
+  </template>
+</body>
+</html>

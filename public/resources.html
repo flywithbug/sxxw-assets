@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="浏览或单独下载 TimeTrails 年度报告的 PNG 和 SVG 原始插图。">
+  <title>年报插图 · SXXW 资源库</title>
+  <link rel="icon" href="./library-icon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="./library.css">
+  <script defer src="./resource-library.js"></script>
+</head>
+<body data-collection="annual">
+  <svg class="icon-symbols" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+    <symbol id="i-layers" viewBox="0 0 24 24"><path d="m12 3-9 5 9 5 9-5-9-5ZM3 12l9 5 9-5M3 16l9 5 9-5"/></symbol>
+    <symbol id="i-image" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="3"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="m3 17 4-4 4 4 5-6 5 6"/></symbol>
+    <symbol id="i-database" viewBox="0 0 24 24"><ellipse cx="12" cy="5.5" rx="8" ry="3.5"/><path d="M4 5.5v13a8 3.5 0 0 0 16 0v-13M4 12a8 3.5 0 0 0 16 0"/></symbol>
+    <symbol id="i-compass" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="m15.5 8.5-2 5-5 2 2-5 5-2Z"/></symbol>
+    <symbol id="i-chevron" viewBox="0 0 24 24"><path d="m9 6 6 6-6 6"/></symbol>
+    <symbol id="i-download" viewBox="0 0 24 24"><path d="M12 3v12m-4-4 4 4 4-4M4 15v4a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-4"/></symbol>
+    <symbol id="i-expand" viewBox="0 0 24 24"><path d="M14 4h6v6m0-6-6 6M10 20H4v-6m0 6 6-6"/></symbol>
+  </svg>
+  <div class="app">
+    <aside class="sidebar">
+      <a class="brand" href="./" aria-label="SXXW 资源库首页">
+        <span class="brand-mark"><svg class="icon"><use href="#i-layers"/></svg></span>
+        <span>SXXW <span class="brand-name">Assets</span></span>
+      </a>
+      <nav class="navigation" aria-label="资源分类">
+        <p class="nav-label">TimeTrails</p>
+        <a class="nav-item" href="./"><svg class="icon"><use href="#i-image"/></svg><span>足迹年鉴</span></a>
+        <a class="nav-item" href="./resources.html" aria-current="page">
+          <svg class="icon"><use href="#i-image"/></svg><span>年报插图</span>
+        </a>
+        <details class="nav-folder">
+          <summary class="nav-item">
+            <svg class="icon"><use href="#i-database"/></svg><span>数据与压缩包</span>
+            <svg class="icon folder-chevron"><use href="#i-chevron"/></svg>
+          </summary>
+          <div class="nav-subitems">
+            <a class="nav-item" href="./boundaries.html">行政区边界</a>
+            <a class="nav-item" href="./downloads.html#city-directory">城市图鉴与目录</a>
+            <a class="nav-item" href="./downloads.html">图集与纹理</a>
+          </div>
+        </details>
+      </nav>
+    </aside>
+    <div class="workspace">
+      <header class="topbar">
+        <div class="topbar-inner">
+          <div class="breadcrumb">
+            <svg class="icon"><use href="#i-layers"/></svg><a href="./">资源库</a>
+            <svg class="icon chevron"><use href="#i-chevron"/></svg><strong>年报插图</strong>
+          </div>
+          <a class="button button-secondary" id="resource-manifest" href="./timetrails/resources/manifest.json" download>
+            <svg class="icon"><use href="#i-download"/></svg><span>下载清单</span><span class="file-type">JSON</span>
+          </a>
+        </div>
+      </header>
+      <main class="page">
+        <section class="hero boundary-hero" aria-labelledby="resource-title">
+          <svg class="icon boundary-hero-icon" aria-hidden="true"><use href="#i-compass"/></svg>
+          <div class="hero-content">
+            <p class="hero-brand">TimeTrails</p>
+            <h1 id="resource-title">年报插图</h1>
+            <p class="hero-description">预览和下载年度报告原始插图。</p>
+          </div>
+        </section>
+        <p class="catalog-status resource-status" id="resource-loading" role="status" hidden>正在读取资源清单…</p>
+        <div class="catalog-status resource-status" id="resource-failure" hidden>
+          <p role="alert">资源清单加载失败。</p>
+          <button class="button button-secondary" id="resource-retry" type="button">重新加载</button>
+        </div>
+        <section class="catalog" id="resource-collection" aria-labelledby="annual-heading" hidden>
+          <div class="section-heading"><h2 id="annual-heading">原始插图</h2><span class="result-count" id="resource-count"></span></div>
+          <div id="resource-items"></div>
+        </section>
+        <noscript><p>启用 JavaScript 后可预览插图，也可下载 JSON 清单查看地址。</p></noscript>
+      </main>
+    </div>
+  </div>
+  <template id="resource-item">
+    <li class="illustration-card">
+      <a class="asset-image illustration-image" target="_blank" rel="noopener">
+        <img alt="" loading="lazy" decoding="async">
+        <span class="image-unavailable" hidden>图片加载失败</span>
+        <span class="card-expand"><svg class="icon"><use href="#i-expand"/></svg></span>
+      </a>
+      <div class="illustration-details">
+        <div class="resource-file-name">
+          <h3></h3>
+          <p class="boundary-filename resource-filename"></p>
+        </div>
+        <a class="icon-button resource-download" download><svg class="icon"><use href="#i-download"/></svg></a>
+      </div>
+    </li>
+  </template>
+</body>
+</html>

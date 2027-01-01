@@ -8,3 +8,74 @@
 
 /timetrails/yearbook/manifest.json
   Cache-Control: public, max-age=300, must-revalidate
+
+/timetrails/boundaries/parts/*
+  Content-Type: application/octet-stream
+  Cache-Control: public, max-age=31536000, immutable
+
+/timetrails/boundaries/archives/*
+  Content-Type: application/octet-stream
+  Cache-Control: public, max-age=31536000, immutable
+
+/timetrails/boundaries/manifest.json
+  Cache-Control: public, max-age=300, must-revalidate
+
+/timetrails/resources/files/*
+  Cache-Control: public, max-age=31536000, immutable
+
+/timetrails/resources/files/*.gz
+  Content-Type: application/gzip
+
+/timetrails/resources/files/*.plist
+  Content-Type: application/x-plist
+
+/timetrails/resources/files/*.bin
+  Content-Type: application/octet-stream
+
+/timetrails/resources/archives/*
+  Content-Type: application/gzip
+  Cache-Control: public, max-age=31536000, immutable
+
+/timetrails/resources/data/*
+  Cache-Control: public, max-age=31536000, immutable
+
+/timetrails/resources/data/*.plist
+  Content-Type: application/x-plist
+
+/timetrails/resources/data/*.bin
+  Content-Type: application/octet-stream
+
+/timetrails/resources/images/*
+  Cache-Control: public, max-age=31536000, immutable
+
+/timetrails/resources/manifest.json
+  Cache-Control: public, max-age=300, must-revalidate
+
+/timetrails/map-data/archives/*
+  Content-Type: application/gzip
+  Cache-Control: public, max-age=31536000, immutable
+
+/timetrails/map-data/manifest.json
+  Content-Type: application/json
+  Cache-Control: public, max-age=300, must-revalidate
+
+/timetrails/city-guide/data/*
+  Cache-Control: public, max-age=31536000, immutable
+
+/timetrails/city-guide/data/*.bin
+  Content-Type: application/octet-stream
+
+/timetrails/city-guide/data/*.json
+  Content-Type: application/json
+
+/timetrails/city-guide/manifest.json
+  Content-Type: application/json
+  Cache-Control: public, max-age=300, must-revalidate
+
+/timetrails/city-guide/districts.json
+  Content-Type: application/json
+  Cache-Control: public, max-age=300, must-revalidate
+
+/boundary-worker.js
+  ! Content-Security-Policy
+  Content-Security-Policy: default-src 'self'; script-src 'self' 'wasm-unsafe-eval'; frame-ancestors 'none'; object-src 'none'; base-uri 'none'

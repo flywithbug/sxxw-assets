@@ -1,0 +1,39 @@
+{
+  "schemaVersion": 1,
+  "atlasSha256": "8f2507bc18774972108f2232110664f3d464612e1b94dee2d9c355606ddf1c92",
+  "boundaryApplicationId": 1437927349,
+  "databases": [
+    {
+      "name": "CityBoundaries.sqlite",
+      "sha256": "eadddd56ba5471346d39c3d676176a2aa26b747730a970ed1b2fc2c69189b0f1"
+    },
+    {
+      "name": "CityBoundaries-US.sqlite",
+      "sha256": "93c698e997f41d53fcef7b7b912db5b80b429dead6134b95eb3ef160dc58115a"
+    },
+    {
+      "name": "CityBoundaries-World.sqlite",
+      "sha256": "9fe418da8f87215de77116ea7f28d0a187639934619bd9f2b24ce31f33eca0b1"
+    }
+  ],
+  "index": {
+    "path": "data/boundary-links-c55352c89c4af4cae948362e.json",
+    "bytes": 2328133,
+    "sha256": "c55352c89c4af4cae948362e42fae8ffeac69e8bd11c07678fc6176b2ed255f5"
+  },
+  "subdivisions": {
+    "path": "data/subdivisions-9f64be65a0e67b303f8ba63d.json",
+    "bytes": 777564,
+    "sha256": "9f64be65a0e67b303f8ba63d81e6a44031d1d108b150c7ee20b49ded9d355740"
+  },
+  "coverage": {
+    "path": "data/coverage-fa130358b7782702581ab155.json",
+    "bytes": 614371,
+    "sha256": "fa130358b7782702581ab1553a33990629d7ca911985bcc359157cffa3db9bec"
+  },
+  "previews": {
+    "path": "data/previews-2626e24dceff6547afb1bc3f.json",
+    "bytes": 1215020,
+    "sha256": "2626e24dceff6547afb1bc3fcc50122e916f3a1cd99d6d0e508bea6e36f8819a"
+  }
+}

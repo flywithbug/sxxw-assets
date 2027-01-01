@@ -1,0 +1,164 @@
+{
+  "schemaVersion": 1,
+  "collections": [
+    {
+      "id": "globe",
+      "title": "足迹星球数据",
+      "items": [
+        {
+          "name": "GlobeAtlas.json",
+          "label": "全球城市目录",
+          "path": "archives/GlobeAtlas-909c05b6abbcdba5d6ffa6cc.json.gz",
+          "bytes": 7190558,
+          "sha256": "909c05b6abbcdba5d6ffa6cca3d1f9bb3f2fbd295d06b033cfc4f0723e4d6fce",
+          "mediaType": "application/gzip",
+          "encoding": "gzip",
+          "originalBytes": 29649201,
+          "originalSha256": "8f2507bc18774972108f2232110664f3d464612e1b94dee2d9c355606ddf1c92"
+        },
+        {
+          "name": "GlobeSeasonTiles.plist",
+          "label": "季节色彩分块",
+          "path": "data/GlobeSeasonTiles-eb716a334dc662bfdb4d46a2.plist",
+          "bytes": 5107626,
+          "sha256": "eb716a334dc662bfdb4d46a2d8844b38b745bc3b6ed58736a924d41083d17808",
+          "mediaType": "application/x-plist"
+        },
+        {
+          "name": "GlobeLandmarks.plist",
+          "label": "城市地标",
+          "path": "data/GlobeLandmarks-0169d122c7ff80ea241314b4.plist",
+          "bytes": 3842491,
+          "sha256": "0169d122c7ff80ea241314b45bbf1df05bfc64f6f18b4ecba28b4bdcdf016cdd",
+          "mediaType": "application/x-plist"
+        },
+        {
+          "name": "CityLightBasemap.bin",
+          "label": "点亮地图底图",
+          "path": "data/CityLightBasemap-85cd6eff5f4bbf4b05259049.bin",
+          "bytes": 2695242,
+          "sha256": "85cd6eff5f4bbf4b052590494a481be576ba703ab445a45cba9d0a57c1a3014c",
+          "mediaType": "application/octet-stream"
+        },
+        {
+          "name": "GlobeSeasons.plist",
+          "label": "季节植被与积雪",
+          "path": "data/GlobeSeasons-f476c1f9024b19cda59b920d.plist",
+          "bytes": 2121073,
+          "sha256": "f476c1f9024b19cda59b920dffb74dfe29f3839cce4fbd65b9bc87281a354aea",
+          "mediaType": "application/x-plist"
+        },
+        {
+          "name": "CityLightCountries.bin",
+          "label": "点亮地图国家和地区轮廓",
+          "path": "data/CityLightCountries-781e6f004864acf2b8b0f6a1.bin",
+          "bytes": 1238388,
+          "sha256": "781e6f004864acf2b8b0f6a1fe0607fadff874f3f56252f0747e48743c84c6e5",
+          "mediaType": "application/octet-stream"
+        },
+        {
+          "name": "GlobeRelief.bin",
+          "label": "近景地形与山体阴影",
+          "path": "data/GlobeRelief-679c75a5e3733977d99ddb9e.bin",
+          "bytes": 1209672,
+          "sha256": "679c75a5e3733977d99ddb9ed7047c3905eb55c8f6c3d8f56c972694ebad1115",
+          "mediaType": "application/octet-stream"
+        },
+        {
+          "name": "GlobeOcean.bin",
+          "label": "海陆蒙版",
+          "path": "data/GlobeOcean-fc497a013a1fc3d3247c021d.bin",
+          "bytes": 944461,
+          "sha256": "fc497a013a1fc3d3247c021dabc35924672d65ab322856e2f5fa188f6e3f8f5f",
+          "mediaType": "application/octet-stream"
+        },
+        {
+          "name": "GlobeTerrain.bin",
+          "label": "球面地形高程",
+          "path": "data/GlobeTerrain-01e589573e744019b2673196.bin",
+          "bytes": 471280,
+          "sha256": "01e589573e744019b2673196ddc377900bb417425bed64484a587687c173ec0e",
+          "mediaType": "application/octet-stream"
+        },
+        {
+          "name": "GlobeCoasts.bin",
+          "label": "海岸线",
+          "path": "data/GlobeCoasts-ef9a76309fdcbcc2a0bf81be.bin",
+          "bytes": 311320,
+          "sha256": "ef9a76309fdcbcc2a0bf81be9a7866919eb4fb652cbdbf9d61b91169e49fb295",
+          "mediaType": "application/octet-stream"
+        }
+      ]
+    },
+    {
+      "id": "annual",
+      "title": "年鉴配图",
+      "items": [
+        {
+          "name": "AnnualCover.png",
+          "label": "通用年鉴封面",
+          "path": "images/AnnualCover-5e0977de6f53221f0eff8dd9.png",
+          "bytes": 2682704,
+          "sha256": "5e0977de6f53221f0eff8dd9d0429b5c3ccb61aaabe6993c90b9f1446023dc5b",
+          "mediaType": "image/png"
+        },
+        {
+          "name": "AnnualCoast.png",
+          "label": "海岸分享插画",
+          "path": "images/AnnualCoast-a828691b68446dd1b16fe86d.png",
+          "bytes": 2623647,
+          "sha256": "a828691b68446dd1b16fe86d700f2ffe362daff96d9279e3937362722585e003",
+          "mediaType": "image/png"
+        },
+        {
+          "name": "AnnualOrbit.png",
+          "label": "轨道分享插画",
+          "path": "images/AnnualOrbit-c9d23a69843443b98bbf1b98.png",
+          "bytes": 1796857,
+          "sha256": "c9d23a69843443b98bbf1b9865b9b629a8c40b51ccf86b2a17a4fcc9e0122ba9",
+          "mediaType": "image/png"
+        },
+        {
+          "name": "AnnualAurora.svg",
+          "label": "极光壁纸",
+          "path": "images/AnnualAurora-1c336418db09851206323c3d.svg",
+          "bytes": 1426197,
+          "sha256": "1c336418db09851206323c3d5d200080509d573bbe5b71c3ab334a2795794ef3",
+          "mediaType": "image/svg+xml"
+        },
+        {
+          "name": "AnnualBalloon.svg",
+          "label": "热气球壁纸",
+          "path": "images/AnnualBalloon-968926284cfc786d311f4205.svg",
+          "bytes": 1569927,
+          "sha256": "968926284cfc786d311f4205e1ce4c414bd3d76837f5520855a0bd80aa968d90",
+          "mediaType": "image/svg+xml"
+        },
+        {
+          "name": "AnnualCoastLock.svg",
+          "label": "海岸壁纸",
+          "path": "images/AnnualCoastLock-a8357f2f222c3bdc28ad32b0.svg",
+          "bytes": 1296569,
+          "sha256": "a8357f2f222c3bdc28ad32b00285bd0b38fd1e2ac16739e1be08015d53c4f08d",
+          "mediaType": "image/svg+xml"
+        },
+        {
+          "name": "AnnualOrbitLock.svg",
+          "label": "轨道壁纸",
+          "path": "images/AnnualOrbitLock-06a73fc37c4dc7e4e98b70c8.svg",
+          "bytes": 630396,
+          "sha256": "06a73fc37c4dc7e4e98b70c8931424b0288a74601cb3c84f9ebd232ef54720a9",
+          "mediaType": "image/svg+xml"
+        },
+        {
+          "name": "AnnualSummitLock.svg",
+          "label": "山峰壁纸",
+          "path": "images/AnnualSummitLock-637e1733e058d354213e4b6f.svg",
+          "bytes": 1458501,
+          "sha256": "637e1733e058d354213e4b6f97db49b8c305f03aeab801d369d50146f82b6354",
+          "mediaType": "image/svg+xml"
+        }
+      ]
+    }
+  ]
+}

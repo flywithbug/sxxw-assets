@@ -1,17 +1,56 @@
-# TimeTrails 足迹年鉴
+# SXXW 资源库
 
-2020—2026 年，10 个地区各有 7 个主封面，另有 3 个探月主题。每个主题只有一张无字 JPEG，原始尺寸为 780 × 1688。页面和 App 各自排版标题与寄语。所有内容均为公共静态文件，无需数据库、API 密钥、R2 或 Pages Functions。
+目前收录以下 TimeTrails 资源。
+
+- 足迹年鉴覆盖 2020–2026 年的 10 个地区，共 70 张主封面和 3 张探月主题封面。每张都是 780 × 1688 的无字 JPEG，合计约 10.9 MiB。页面和 App 可各自排版标题与寄语。
+- 行政区边界包含主库、美国库和境外补充库，均为只读 SQLite。每份数据库压缩后按最多 24 MiB 分片。
+- 图集与纹理包含城市检索与地标、地形与季节、夜景与点亮地图共 10 份地球数据。
+- App 地图与图鉴更新清单复用以上三份边界库和 10 份地球数据，另含分区库、城市名录、多语言地名与离线地名库，共 19 个文件。
+- 年报插图包含原始的 3 张封面与分享插图和 5 张锁屏壁纸，格式为 PNG 或 SVG。
+
+所有内容均作为公共静态文件提供，无需数据库服务、API 密钥、R2 或 Pages Functions。
+
+## 本地预览
+
+在仓库根目录启动静态站。
+
+```sh
+python3 -m http.server 4173 --directory public
+```
+
+打开 [本地资源库](http://localhost:4173/)。在网格和列表之间切换，按标题、地点、地区名称或代码、年份、文件名搜索，可同时按地区、年份和主题筛选。点开资源可查看大图、年鉴文案和文件信息，也可复制图片地址或下载原图。页首提供 JSON 清单下载。
+
+行政区边界地图进入时读取 `CityLightCountries.bin`，绘制离线的国家和地区轮廓。选中数据库并点击「加载区县边界」后，浏览器的 Web Worker 下载、合并和校验分片，用随站分发的官方 SQLite WASM 打开数据库。平移或放大地图时，Worker 按当前视野查询，画布绘制返回的城市与区县。每张数据库卡片也支持单独下载分片，或「合并并下载 SQLite」。[本地边界地图](http://localhost:4173/boundaries.html)
+
+城市检索与地标、地形与季节、夜景与点亮地图的原始数据支持逐个下载。[本地图集与纹理](http://localhost:4173/downloads.html)
+
+展开 [全球城市图鉴与目录](http://localhost:4173/downloads.html#city-directory) 可按国家和地区、省或州、城市或郡分级筛选，也可以搜索中英文名、别名和 ID。每页 30 条，支持从图鉴打开对应行政区和从地图返回图鉴。
+
+选中城市（例如[北京](http://localhost:4173/downloads.html?q=1816670#city-directory)）后，右侧直接显示城市边界。点击国家或地区小地图可切换主图，再点小地图切回。已收录分区的城市支持点击地图或从下拉列表选择区县。预览按需读取当前区域的边界包，无需下载整份 SQLite。
+
+[地名归属](http://localhost:4173/downloads.html?match=shared#city-directory) 同时展示代表点和所在行政区，[待核实](http://localhost:4173/downloads.html?match=unmatched#city-directory) 列出仅能按坐标定位的原因。详见[图鉴、边界与点亮关系盘点](docs/city-boundary-relations.md)。
+
+按用途浏览封面与分享插图、锁屏壁纸，可打开或下载每张原图。[本地年报插图](http://localhost:4173/resources.html)
+
+这些预览和下载功能在浏览器中运行。TimeTrails App 使用独立的地图与图鉴更新清单，保留随包数据供离线使用。
 
 ## 发布目录
 
-Cloudflare Pages 的输出目录为 `public`，使用 Git 集成时可将构建命令设为 `node scripts/yearbook.mjs --check`。本仓库已保存发布结果，不需要安装依赖。备用静态站同样发布 `public/` 的内容。页面内均使用相对路径，支持站点部署在子路径下。
+GitHub Actions 会在提交推送到 `main` 或向 `main` 提交拉取请求时校验下载资源和城市边界关联索引，检查已有下载文件是否被修改或删除。也可在 Actions 页面手动运行。工作流只校验仓库内容，Cloudflare Pages 负责上线发布。[工作流文件](.github/workflows/check-assets.yml)
 
-- `index.html` 展示单个地区和年份，切换时才请求对应插画。
+Cloudflare Pages 的输出目录为 `public`，使用 Git 集成时可将构建命令设为 `node scripts/yearbook.mjs --check && node scripts/boundaries.mjs --check && node scripts/resources.mjs --check && node scripts/map-data.mjs --check`。本仓库已保存发布结果，不需要安装依赖。备用静态站同样发布 `public/` 的内容。页面内均使用相对路径，支持站点部署在子路径下。
+
+- `index.html` 读取发布清单生成资源库预览。更新清单后，新资源会自动出现在页面上。
 - `timetrails/yearbook/manifest.json` 的 `items` 按 `code`、`year` 和 `altTheme` 联合定位。每个 `image` 都与清单位于同一目录。大小单位为字节。完整 SHA-256 使用小写十六进制。
 - `TT-地区-年份[-moon]-散列前12位.jpg` 采用不可变网址。新图发布后，旧图继续供仍使用旧清单的客户端读取。
-- `_headers` 指定 Pages 上插画缓存一年、清单缓存五分钟。根目录有独立 `404.html`，丢失文件不会返回首屏 HTML。
+- `timetrails/boundaries/manifest.json` 是边界库清单。`timetrails/boundaries/archives/<发布编号>/` 保存各版的分片。`timetrails/boundaries/parts/` 继续提供历史地址，返回原有分片字节。
+- `timetrails/resources/manifest.json` 是图集与纹理及年报插图的清单。`timetrails/resources/` 下的 `archives/`、`data/` 和 `images/` 分别保存压缩图集、地球数据和年报插图，文件名含内容散列。历史 `timetrails/resources/files/` 地址仍返回原有文件字节。
+- `timetrails/map-data/manifest.json` 是 App 使用的整套版本清单。所有 `parts[].path` 都以 `timetrails/` 为基准，复用已有边界分片和图集原件。新增的 6 份 gzip 文件保存在 `timetrails/map-data/archives/`。
+- `timetrails/city-guide/manifest.json` 将城市目录和三份 SQLite 的版本与边界关联索引绑定。`index`、`subdivisions`、`coverage` 分别记录行政面与点亮归属、分级筛选关系、补充关联与待核实原因。地标图沿用同一目录 ID 的矢量路径。
+- `previews` 指向城市轮廓索引，按目录 ID 查找 `data/outlines-*.bin`。每包约 512 KiB，同一城市和下辖区县的原始边界面保存在一起。`timetrails/city-guide/districts.json` 索引补充分区包 `data/districts-*.bin`，与城市目录使用同一份图鉴校验值。两类包的相对路径均以 `timetrails/city-guide/` 为基准。
+- `_headers` 指定 Pages 上图片、分片和素材文件缓存一年，清单缓存五分钟。根目录有独立 `404.html`，丢失文件不会返回首屏 HTML。
 
-## 更新与校验
+## 年鉴更新与校验
 
 使用 Node.js 20 或更新版本，在本站仓库根目录运行命令。资料保存在 `source/yearbook/` 下，`catalog.json` 保留原始事件、文案、译文、出处及旧制作文件名。初始 JPEG 直接提取自便携版中的无字预览。只需在首次导入完整原始材料时运行 `node scripts/import-preview.mjs <年鉴制作目录>`。日常更新无需制作目录。
 
@@ -19,3 +58,78 @@ Cloudflare Pages 的输出目录为 `public`，使用 Git 集成时可将构建�
 2. 运行 `node scripts/yearbook.mjs` 生成清单及插画，或加上 `--ios ../TimeTrails` 同步更新相邻的 iOS 仓库。iOS 只导出 `AnnualCovers.json` 和全部 CN 插画至 `TimeTrails/TimeTrails/SupportFiles/AnnualCovers/`。国内插画随下一次 App 构建生效。
 3. 运行 `node scripts/yearbook.mjs --check` 只读复核。要一并检查 iOS，执行 `node scripts/yearbook.mjs --check --ios ../TimeTrails`。确认新图与清单一起发布到静态站。保留旧网址以供历史版本客户端访问。
 4. 发布后运行 `node scripts/verify-host.mjs https://assets.sxxw.site/` 验证清单和两张非内置插画。使用 `--all` 逐张比较所有图片。备用源可替换为对应的 HTTPS 站点根地址，含项目子路径。部署检查要求 HTTP 200、正确的 MIME 类型与发布目录字节完全一致。
+
+## 边界库更新与校验
+
+从同一批 TimeTrails 构建产物生成分片，再在本地验证。将清单和新分片一同发布，保留已发布的分片地址。
+
+```sh
+node scripts/boundaries.mjs --source ../TimeTrails/TimeTrails/TimeTrails/SupportFiles
+node scripts/boundaries.mjs --check
+```
+
+输入是 `CityBoundaries.sqlite`、`CityBoundaries-US.sqlite` 和 `CityBoundaries-World.sqlite`。三份库的 `PRAGMA application_id` 必须一致，代表同一批数据。每份库生成一条固定的 gzip 流，按 24 MiB 切片，最后一片可以更小。
+
+下载时以清单 URL 为基准解析每个 `parts[].path`。核验分片的字节数和 SHA-256，按 `parts` 数组顺序拼接，核验所得 gzip 的大小、`compressedMd5` 和 SHA-256，然后解压。再核验 SQLite 的大小、`md5`、SHA-256、`PRAGMA user_version` 和 `PRAGMA application_id`。每片只是 gzip 流的一段，需要拼接后统一解压。`--check` 只用发布目录中的文件完成这些检查。
+
+要把分片恢复为三份 SQLite，可运行下面的命令。目标目录须为新目录，文件通过校验后才输出。
+
+```sh
+node scripts/boundaries.mjs --restore /tmp/timetrails-boundaries-restore
+```
+
+发布后运行 `node scripts/verify-host.mjs https://assets.sxxw.site/ --all --boundaries`，验证年鉴和边界库的线上清单、图片及分片。
+
+主库同时包含国内和海外城市，美国库与境外补充库共同补足覆盖范围。三份库需同批校验、整套启用，下载中断或校验失败时继续使用上一套可用版本。公开分发时保留库内 `credits` 表提供的来源和许可信息。
+
+## 素材更新与校验
+
+生成器从 TimeTrails 的 `SupportFiles` 和 `Assets.xcassets` 读取源文件。超出静态文件大小限制的 `GlobeAtlas.json` 以单独的 gzip 文件提供，解压后保留原始 JSON 的字节和行格式。其余数据文件和年报插图按原格式逐个发布，其中季节纹理是 App 读取的 plist 蒙版与分块。
+
+```sh
+node scripts/resources.mjs --source ../TimeTrails/TimeTrails/TimeTrails/SupportFiles
+node scripts/resources.mjs --check
+```
+
+## 城市图鉴与地图预览
+
+更新城市目录、边界库或分区数据后，用同批 TimeTrails 随包文件重新生成索引和预览包。请保留旧散列文件，供仍使用缓存清单的浏览器读取。
+
+```sh
+python3 scripts/city-guide.py --source ../TimeTrails/TimeTrails/TimeTrails/SupportFiles
+python3 scripts/city-districts.py --source ../TimeTrails/TimeTrails/TimeTrails/SupportFiles
+```
+
+本地和 GitHub Actions 均可直接校验发布目录并运行地图测试。
+
+```sh
+python3 scripts/city-guide.py --check
+python3 scripts/city-districts.py --check
+python3 -B scripts/test_city_guide.py
+python3 -B scripts/test_city_districts.py
+node scripts/test-city-catalog.mjs
+node scripts/test-city-map.mjs
+node scripts/test-country-outlines.mjs
+```
+
+## App 地图与图鉴更新
+
+首次生成使用 `--revision 1`。后续发布从现有清单读取 `revision` 并递增，即使只改一个名称文件也要提升整套版本。先按上文用同一批 TimeTrails 随包文件更新边界库、图集、城市索引和预览包。以下命令生成下一版并只读复核。
+
+```sh
+next=$(node -p "require('./public/timetrails/map-data/manifest.json').revision + 1")
+node scripts/map-data.mjs --source ../TimeTrails/TimeTrails/TimeTrails/SupportFiles --revision "$next"
+node scripts/map-data.mjs --check
+```
+
+生成器会核对三库和图集的原始字节，并将 `CityPuzzleDistricts.sqlite`、`CityVisitNames.json`、`GeographicNames.json`、`OSMCityNames.tsv`、`OSMLocalNames.tsv` 和 `WorldCities.sqlite` 分别压缩。归档文件名使用压缩后 SHA-256 的前 24 位。相同版本只允许重复生成相同清单。保留所有历史下载地址，回退数据时也应生成更高版本。若同步更新 App 随包资源，将与这些文件一致的清单复制为 `SupportFiles/MapResourceCatalog.json`。
+
+打包新内置数据时，将与这 19 份源文件匹配的清单复制到 `TimeTrails/TimeTrails/SupportFiles/MapResourceCatalog.json`，在 TimeTrails 仓库运行 `python3 -B comm/tests/run_map_resource_regressions.py --site ../sxxw-assets/public/timetrails`。只更新远程数据时，保留旧版 App 及其内置清单。
+
+客户端按数组顺序核验并拼接每个文件的下载项。`encoding` 为 `gzip` 时解压拼接结果，为 `raw` 时保留原始字节。用文件级别的 `bytes` 和 `sha256` 核对安装内容，用 `boundaryApplicationId` 核对三库批次。整套校验完成后再切换版本。网页的城市和分区预览包仅用于浏览器展示。
+
+发布后可一次校验全部线上资源。`--resources` 会检查图鉴和分区清单、各份索引及其引用的所有预览包。JSON 文件应返回 `application/json`，二进制预览包应返回 `application/octet-stream`。每份索引和预览包都会核对字节数及 SHA-256。`--map-data` 核对 App 清单与全部下载项，已有校验结果会复用。
+
+```sh
+node scripts/verify-host.mjs https://assets.sxxw.site/ --all --boundaries --resources --map-data
+```
