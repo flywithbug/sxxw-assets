@@ -27,6 +27,8 @@
 
 ## 发布前
 
+Git 的 `main` 和 `master` 分支均保持线性提交历史，不引入合并提交。同步时优先快进，分叉时只将本次尚未推送的提交变基到对应远端分支的最新提交上，不改写已共享的历史。
+
 1. 从 GitHub 和 Pages 记录当前远端与生产 SHA，核对即将推送的所有提交。用 `git status -sb` 和 `git diff --cached --name-status` 单独检查未跟踪文件及已暂存的删除。用 `git diff --no-renames --name-status --diff-filter=DMT "$base" "$candidate" -- public/` 对比生产和候选提交，逐项区分允许更新的页面、清单和必须保留的下载文件。
 2. 在候选版本根目录执行 `python3 scripts/check-assets.py`。它验证页面入口、静态引用、大小及各类资源。它只看当前文件，历史地址和版本变化要另与基准提交比较。涉及城市和地图时，加跑 [README 中的六组测试](README.md#城市图鉴与地图预览)。
 3. App 清单或安装约定变化时，有对应 TimeTrails 工程的 macOS 环境可从该工程根目录运行 `python3 -B comm/tests/run_map_resource_regressions.py --site ../sxxw-assets/public/timetrails`。使用独立候选目录时替换 `--site` 路径。核验正常安装、损坏拒绝和旧版恢复。无法执行时说明缺失条件。
